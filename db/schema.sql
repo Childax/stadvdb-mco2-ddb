@@ -1,0 +1,12 @@
+-- ============================================================
+-- STADVDB MCO2 - Homogeneous Distributed Database Schema
+-- ============================================================
+-- TODO (Team):
+-- Define your homogeneous schema (1 table, ~5 columns from the MCO1 dataset)
+-- to be instantiated identically across Node 1 (Central), Node 2, and Node 3.
+--
+-- Fragmentation rule reminder:
+--   - Node 1 (Central): Contains ALL rows.
+--   - Node 2 & Node 3: Non-overlapping horizontal partitions whose union
+--     equals the full dataset in Node 1.
+-- ============================================================
