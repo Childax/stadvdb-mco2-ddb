@@ -41,6 +41,17 @@ stadvdb-mco2-ddb/
    npm run dev:frontend
    ```
 
+### Optional: Docker Setup
+
+- **Local 3-node MySQL dev cluster** (ports `3306`, `3307`, `3308` with `db/schema.sql` auto-loaded):
+  ```bash
+  npm run docker:local:up
+  ```
+- **Cloud VM deployment** (run on each of the 3 separate CCS Cloud VMs after setting `.env`):
+  ```bash
+  npm run docker:node:up
+  ```
+
 ## MCO2 Deliverables Checklist
 
 - [ ] **Technical Report** (`STADVDB-MCO2-GroupN-Report.pdf` — ACM template, 4–10 pages excl. References & Appendix)
