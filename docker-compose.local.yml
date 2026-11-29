@@ -19,6 +19,8 @@ services:
     volumes:
       - node1_data:/var/lib/mysql
       - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./db/init_node.sh:/docker-entrypoint-initdb.d/02_seed.sh:ro
+      - ./db/node1_central:/seed:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
@@ -37,6 +39,8 @@ services:
     volumes:
       - node2_data:/var/lib/mysql
       - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./db/init_node.sh:/docker-entrypoint-initdb.d/02_seed.sh:ro
+      - ./db/node2_fragment:/seed:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
@@ -55,6 +59,8 @@ services:
     volumes:
       - node3_data:/var/lib/mysql
       - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./db/init_node.sh:/docker-entrypoint-initdb.d/02_seed.sh:ro
+      - ./db/node3_fragment:/seed:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
