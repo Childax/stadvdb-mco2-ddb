@@ -1,10 +1,62 @@
-/**
- * TODO (Team): Implement your own concurrency control strategy here.
- *
- * Requirements from MCO2:
- * - Configure and justify the chosen SQL transaction isolation level.
- * - Handle concurrent reads, read+write, and concurrent writes across nodes.
- * - Maintain data consistency across the cluster.
- */
+const { getPool } = require('../config/db');
 
-module.exports = {};
+/**
+ * Concurrency Control Service (Step 3 Hook)
+ *
+ * Provides transaction execution with configurable SQL isolation levels.
+ * TODO (Step 3 Teammate): Extend with distributed locking / global concurrency
+ * coordination and experiment logging across all 3 concurrency test cases.
+ */
+const VALID_ISOLATION_LEVELS = [
+  'READ UNCOMMITTED',
+  'READ COMMITTED',
+  'REPEATABLE READ',
+  'SERIALIZABLE',
+];
+
+const DEFAULT_ISOLATION_LEVEL = 'REPEATABLE READ';
+
+function resolveIsolationLevel(level) {
+  if (!level) return DEFAULT_ISOLATION_LEVEL;
+  const normalized = String(level).trim().toUpperCase();
+  if (!VALID_ISOLATION_LEVELS.includes(normalized)) {
+    throw new Error(
+      `Invalid isolation level "${level}". Allowed: ${VALID_ISOLATION_LEVELS.join(', ')}`
+    );
+  }
+  return normalized;
+}
+
+/**
+ * Runs a unit of work inside a MySQL transaction on the specified node
+ * using the requested SQL isolation level.
+ */
+async function withTransaction(nodeKey, workFn, isolationLevel = DEFAULT_ISOLATION_LEVEL) {
+  const level = resolveIsolationLevel(isolationLevel);
+  const pool = getPool(nodeKey);
+  const conn = await pool.getConnection();
+
+  try {
+    await conn.query(`SET TRANSACTION ISOLATION LEVEL ${level}`);
+    await conn.beginTransaction();
+    const result = await workFn(conn);
+    await conn.commit();
+    return result;
+  } catch (err) {
+    try {
+      await conn.rollback();
+    } catch (_rollbackErr) {
+      // Connection may already be closed during simulated node crashes
+    }
+    throw err;
+  } finally {
+    conn.release();
+  }
+}
+
+module.exports = {
+  VALID_ISOLATION_LEVELS,
+  DEFAULT_ISOLATION_LEVEL,
+  resolveIsolationLevel,
+  withTransaction,
+};
