@@ -22,6 +22,7 @@ const router = express.Router();
 router.get('/', async (req, res) => {
   const limit = Math.min(Math.max(Number(req.query.limit) || 100, 1), 1000);
   const offset = Math.max(Number(req.query.offset) || 0, 0);
+  const search = String(req.query.search || '').trim();
   const explicitNode = req.query.node;
 
   try {
@@ -30,14 +31,35 @@ router.get('/', async (req, res) => {
         return res.status(400).json({ error: `Invalid node "${explicitNode}"` });
       }
       const pool = getPool(explicitNode);
-      const [rows] = await pool.query(
-        'SELECT service_id, service_date, service_type, origin_station, max_delay, is_cancelled FROM train_services ORDER BY service_date ASC, service_id ASC LIMIT ? OFFSET ?',
-        [limit, offset]
+      const hasSearch = search.length > 0;
+      const likePattern = `%${search}%`;
+      const whereClause = hasSearch
+        ? 'WHERE service_id LIKE ? OR origin_station LIKE ? OR service_type LIKE ?'
+        : '';
+      const filterParams = hasSearch ? [likePattern, likePattern, likePattern] : [];
+
+      const [[{ total }]] = await pool.query(
+        `SELECT COUNT(*) AS total FROM train_services ${whereClause}`,
+        filterParams
       );
-      return res.json({ servedBy: [explicitNode], count: rows.length, rows });
+      const [rows] = await pool.query(
+        `SELECT service_id, service_date, service_type, origin_station, max_delay, is_cancelled
+         FROM train_services ${whereClause}
+         ORDER BY service_date ASC, service_id ASC
+         LIMIT ? OFFSET ?`,
+        [...filterParams, limit, offset]
+      );
+      return res.json({
+        servedBy: [explicitNode],
+        total: Number(total),
+        limit,
+        offset,
+        count: rows.length,
+        rows,
+      });
     }
 
-    const result = await readAllRowsTransparently({ limit, offset });
+    const result = await readAllRowsTransparently({ limit, offset, search });
     return res.json({ count: result.rows.length, ...result });
   } catch (err) {
     return res.status(500).json({ error: 'Failed to fetch services', detail: err.message });

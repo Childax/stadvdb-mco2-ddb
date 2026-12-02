@@ -78,33 +78,60 @@ async function findRowAcrossNodes(serviceId) {
 }
 
 /**
- * Transparently fetches all rows in the logical table.
+ * Transparently fetches rows in the logical table with pagination (supports 20k+ rows).
  * Prefers Central (node1); if Central is unavailable, unions Node 2 and Node 3.
  */
-async function readAllRowsTransparently({ limit = 100, offset = 0 } = {}) {
+async function readAllRowsTransparently({ limit = 100, offset = 0, search = '' } = {}) {
   const safeLimit = Math.min(Math.max(Number(limit) || 100, 1), 1000);
   const safeOffset = Math.max(Number(offset) || 0, 0);
+  const trimmedSearch = String(search || '').trim();
+  const hasSearch = trimmedSearch.length > 0;
+  const likePattern = `%${trimmedSearch}%`;
 
   // Try Central (node1) first
   try {
     const pool = getPool('node1');
-    const [rows] = await pool.query(
-      'SELECT service_id, service_date, service_type, origin_station, max_delay, is_cancelled FROM train_services ORDER BY service_date ASC, service_id ASC LIMIT ? OFFSET ?',
-      [safeLimit, safeOffset]
+    const whereClause = hasSearch
+      ? 'WHERE service_id LIKE ? OR origin_station LIKE ? OR service_type LIKE ?'
+      : '';
+    const filterParams = hasSearch ? [likePattern, likePattern, likePattern] : [];
+
+    const [[{ total }]] = await pool.query(
+      `SELECT COUNT(*) AS total FROM train_services ${whereClause}`,
+      filterParams
     );
-    return { rows, servedBy: ['node1'] };
+    const [rows] = await pool.query(
+      `SELECT service_id, service_date, service_type, origin_station, max_delay, is_cancelled
+       FROM train_services ${whereClause}
+       ORDER BY service_date ASC, service_id ASC
+       LIMIT ? OFFSET ?`,
+      [...filterParams, safeLimit, safeOffset]
+    );
+    return {
+      total: Number(total),
+      limit: safeLimit,
+      offset: safeOffset,
+      rows,
+      servedBy: ['node1'],
+    };
   } catch (_err) {
     // Fallback: union Node 2 + Node 3 when Central is offline
   }
 
   const combined = [];
   const servedBy = [];
+  const whereClause = hasSearch
+    ? 'WHERE service_id LIKE ? OR origin_station LIKE ? OR service_type LIKE ?'
+    : '';
+  const filterParams = hasSearch ? [likePattern, likePattern, likePattern] : [];
 
   for (const frag of ['node2', 'node3']) {
     try {
       const pool = getPool(frag);
       const [rows] = await pool.query(
-        'SELECT service_id, service_date, service_type, origin_station, max_delay, is_cancelled FROM train_services'
+        `SELECT service_id, service_date, service_type, origin_station, max_delay, is_cancelled
+         FROM train_services ${whereClause}`,
+        filterParams
       );
       combined.push(...rows);
       servedBy.push(frag);
@@ -120,6 +147,9 @@ async function readAllRowsTransparently({ limit = 100, offset = 0 } = {}) {
   );
 
   return {
+    total: combined.length,
+    limit: safeLimit,
+    offset: safeOffset,
     rows: combined.slice(safeOffset, safeOffset + safeLimit),
     servedBy,
     degraded: servedBy.length < 2,

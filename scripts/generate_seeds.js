@@ -8,16 +8,16 @@
  *
  * Usage:
  *   node scripts/generate_seeds.js [csvPath] [perFragmentLimit]
- *   Default: services-2025.csv, 500 rows per fragment (1000 rows total)
+ *   Default: services-2025.csv, 10000 rows per fragment (20000 rows total)
  */
 const fs = require('fs');
 const path = require('path');
 
 const CUTOFF_DATE = '2025-07-01';
 const CSV_PATH = path.resolve(process.cwd(), process.argv[2] || 'services-2025.csv');
-const PER_FRAGMENT = Number(process.argv[3] || 500);
+const PER_FRAGMENT = Number(process.argv[3] || 10000);
 const SAMPLE_SLICES = 24; // Sample across 24 evenly spaced byte offsets in the 2025 CSV
-const CHUNK_BYTES = 512 * 1024; // 512 KB per slice
+const CHUNK_BYTES = 4 * 1024 * 1024; // 4 MB per slice (~96 MB sampled across full year)
 
 function parseCsvLine(line) {
   const fields = [];
@@ -62,7 +62,7 @@ function formatSeedSql(title, rows) {
 
   if (rows.length === 0) return header;
 
-  const batchSize = 100;
+  const batchSize = 500;
   const statements = [];
   for (let i = 0; i < rows.length; i += batchSize) {
     const batch = rows.slice(i, i + batchSize);
