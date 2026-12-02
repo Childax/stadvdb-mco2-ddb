@@ -54,9 +54,25 @@ async function withTransaction(nodeKey, workFn, isolationLevel = DEFAULT_ISOLATI
   }
 }
 
+
+// lockRow(conn, serviceId)
+//   TODO: SELECT service_id, service_date, service_type, origin_station, max_delay, is_cancelled
+//         FROM train_services WHERE service_id = ? FOR UPDATE
+//   TODO: return rows[0], or null if the row does not exist
+//   NOTE: call it only INSIDE withTransaction, otherwise the lock is released immediately.
+//   Export it next to withTransaction.
+async function lockRow(conn, serviceId) {
+  const [rows] = await conn.query(
+    'SELECT * FROM train_services WHERE service_id = ? FOR UPDATE',
+    [serviceId]
+  );
+  return rows[0] || null;
+}
+
 module.exports = {
   VALID_ISOLATION_LEVELS,
   DEFAULT_ISOLATION_LEVEL,
   resolveIsolationLevel,
   withTransaction,
+  lockRow,
 };

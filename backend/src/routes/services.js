@@ -7,7 +7,10 @@ const {
   findRowAcrossNodes,
   readAllRowsTransparently,
 } = require('../utils/sharding');
-const { writeAndReplicate } = require('../services/replication');
+const { 
+  writeAndReplicate, 
+  updateWithLock 
+} = require('../services/replication');
 
 const router = express.Router();
 
@@ -113,60 +116,6 @@ router.post('/', async (req, res) => {
 });
 
 /**
- * PUT /api/services/:id
- * Updates an existing train service across Central + its owning fragment.
- */
-router.put('/:id', async (req, res) => {
-  try {
-    const found = await findRowAcrossNodes(req.params.id);
-    if (!found) {
-      return res.status(404).json({ error: `Service "${req.params.id}" not found` });
-    }
-
-    const existing = found.row;
-    const body = req.body || {};
-
-    const updatedRecord = {
-      service_id: existing.service_id,
-      service_date: body.service_date ? normalizeDate(body.service_date) : existing.service_date,
-      service_type: body.service_type
-        ? String(body.service_type).trim().slice(0, 50)
-        : existing.service_type,
-      origin_station: body.origin_station
-        ? String(body.origin_station).trim().slice(0, 100)
-        : existing.origin_station,
-      max_delay:
-        body.max_delay !== undefined ? Number.parseInt(body.max_delay, 10) : existing.max_delay,
-      is_cancelled:
-        body.is_cancelled !== undefined ? (body.is_cancelled ? 1 : 0) : existing.is_cancelled,
-    };
-
-    const result = await writeAndReplicate({
-      operation: 'UPDATE',
-      record: updatedRecord,
-      oldRecord: existing,
-      serviceId: existing.service_id,
-      isolationLevel: body.isolationLevel || req.query.isolationLevel,
-    });
-
-    if (result.applied.length === 0) {
-      return res.status(503).json({
-        error: 'All target nodes are unreachable',
-        ...result,
-      });
-    }
-
-    return res.json({
-      record: updatedRecord,
-      ownerFragment: getFragmentNode(updatedRecord.service_date),
-      ...result,
-    });
-  } catch (err) {
-    return res.status(400).json({ error: err.message });
-  }
-});
-
-/**
  * DELETE /api/services/:id
  * Deletes a train service from Central + its owning fragment.
  */
@@ -197,6 +146,73 @@ router.delete('/:id', async (req, res) => {
     });
   } catch (err) {
     return res.status(400).json({ error: err.message });
+  }
+});
+
+router.put('/:id', async (req, res) => {
+  try {
+    const body = req.body || {};
+    const patch = {};
+
+    if (body.service_date !== undefined) {
+      const d = normalizeDate(body.service_date);
+      if (!d) {
+        return res.status(400).json({ error: 'Invalid service_date' });
+      }
+      patch.service_date = d;
+    }
+
+    if (body.service_type !== undefined) {
+      patch.service_type = String(body.service_type).trim().slice(0, 50);
+    }
+
+    if (body.origin_station !== undefined) {
+      patch.origin_station = String(body.origin_station).trim().slice(0, 100);
+    }
+
+    if (body.max_delay !== undefined) {
+      const n = Number.parseInt(body.max_delay, 10);
+      if (Number.isNaN(n)) {
+        return res.status(400).json({ error: 'max_delay must be an integer' });
+      }
+      patch.max_delay = n;
+    }
+
+    if (body.is_cancelled !== undefined) {
+      patch.is_cancelled = body.is_cancelled ? 1 : 0;
+    }
+
+    if (Object.keys(patch).length === 0) {
+      return res.status(400).json({ error: 'Nothing to update' });
+    }
+
+    const result = await updateWithLock({
+      serviceId: req.params.id,
+      patch,
+      isolationLevel: body.isolationLevel || req.query.isolationLevel,
+    });
+
+    if (result.applied.length === 0) {
+      //existing 503 body here if it differs
+      return res.status(503).json({
+        error: 'Update could not be applied on any node',
+        ...result,
+      });
+    }
+
+    return res.json({
+      record: result.record,
+      ownerFragment: result.targetNodes.fragment,
+      ...result,
+    });
+  } catch (err) {
+    if (err.code === 'NOT_FOUND') {
+      return res.status(400).json({ error: err.message, code: err.code });
+    }
+    if (err.code === 'INVALID_PATCH') {
+      return res.status(400).json({ error: err.message, code: err.code });
+    }
+    return res.status(400).json({ error: err.message, code: err.code });
   }
 });
 
