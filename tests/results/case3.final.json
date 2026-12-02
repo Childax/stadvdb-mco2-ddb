@@ -1,0 +1,1567 @@
+[
+  {
+    "timestamp": "2026-12-02T06:56:22.634Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "different-field",
+    "run": 1,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 87
+  },
+  {
+    "timestamp": "2026-12-02T06:56:23.035Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "different-field",
+    "run": 2,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 36
+  },
+  {
+    "timestamp": "2026-12-02T06:56:23.413Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "different-field",
+    "run": 3,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 29
+  },
+  {
+    "timestamp": "2026-12-02T06:56:23.807Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "same-field",
+    "run": 1,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 48
+  },
+  {
+    "timestamp": "2026-12-02T06:56:24.183Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "same-field",
+    "run": 2,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 32
+  },
+  {
+    "timestamp": "2026-12-02T06:56:24.555Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "same-field",
+    "run": 3,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 27
+  },
+  {
+    "timestamp": "2026-12-02T06:56:24.925Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "different-field",
+    "run": 1,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 112,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 22
+  },
+  {
+    "timestamp": "2026-12-02T06:56:25.328Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "different-field",
+    "run": 2,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 39
+  },
+  {
+    "timestamp": "2026-12-02T06:56:25.702Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "different-field",
+    "run": 3,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 33
+  },
+  {
+    "timestamp": "2026-12-02T06:56:26.139Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "same-field",
+    "run": 1,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 30
+  },
+  {
+    "timestamp": "2026-12-02T06:56:26.505Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "same-field",
+    "run": 2,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 29
+  },
+  {
+    "timestamp": "2026-12-02T06:56:26.881Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "same-field",
+    "run": 3,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 31
+  },
+  {
+    "timestamp": "2026-12-02T06:56:27.250Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "different-field",
+    "run": 1,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 27
+  },
+  {
+    "timestamp": "2026-12-02T06:56:27.624Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "different-field",
+    "run": 2,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 29
+  },
+  {
+    "timestamp": "2026-12-02T06:56:27.994Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "different-field",
+    "run": 3,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "service_type",
+      "is_cancelled"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 112,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 32
+  },
+  {
+    "timestamp": "2026-12-02T06:56:28.368Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "same-field",
+    "run": 1,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 223,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 32
+  },
+  {
+    "timestamp": "2026-12-02T06:56:28.728Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "same-field",
+    "run": 2,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 112,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 30
+  },
+  {
+    "timestamp": "2026-12-02T06:56:29.097Z",
+    "codeLabel": "before-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "same-field",
+    "run": 3,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 223,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 24
+  },
+  {
+    "timestamp": "2026-12-02T14:45:06.737Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "different-field",
+    "run": 1,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": false,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 119
+  },
+  {
+    "timestamp": "2026-12-02T14:45:07.140Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "different-field",
+    "run": 2,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 46
+  },
+  {
+    "timestamp": "2026-12-02T14:45:07.528Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "different-field",
+    "run": 3,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 34
+  },
+  {
+    "timestamp": "2026-12-02T14:45:07.915Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "same-field",
+    "run": 1,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 223,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 32
+  },
+  {
+    "timestamp": "2026-12-02T14:45:08.286Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "same-field",
+    "run": 2,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 29
+  },
+  {
+    "timestamp": "2026-12-02T14:45:08.673Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "same-field",
+    "run": 3,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 31
+  },
+  {
+    "timestamp": "2026-12-02T14:45:09.056Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "different-field",
+    "run": 1,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "is_cancelled"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "TEST-1",
+      "is_cancelled": 0
+    },
+    "slowestMs": 36
+  },
+  {
+    "timestamp": "2026-12-02T14:45:09.427Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "different-field",
+    "run": 2,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "is_cancelled"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "TEST-2",
+      "is_cancelled": 0
+    },
+    "slowestMs": 27
+  },
+  {
+    "timestamp": "2026-12-02T14:45:09.785Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "different-field",
+    "run": 3,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 29
+  },
+  {
+    "timestamp": "2026-12-02T14:45:10.173Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "same-field",
+    "run": 1,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 36
+  },
+  {
+    "timestamp": "2026-12-02T14:45:10.543Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "same-field",
+    "run": 2,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 223,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 26
+  },
+  {
+    "timestamp": "2026-12-02T14:45:10.926Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "same-field",
+    "run": 3,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 33
+  },
+  {
+    "timestamp": "2026-12-02T14:45:11.293Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "different-field",
+    "run": 1,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 30
+  },
+  {
+    "timestamp": "2026-12-02T14:45:11.686Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "different-field",
+    "run": 2,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "service_type"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "Intercity",
+      "is_cancelled": 1
+    },
+    "slowestMs": 41
+  },
+  {
+    "timestamp": "2026-12-02T14:45:12.064Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "different-field",
+    "run": 3,
+    "pass": false,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": true,
+    "lostFields": [
+      "max_delay",
+      "is_cancelled"
+    ],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 1,
+      "service_type": "TEST-3",
+      "is_cancelled": 0
+    },
+    "slowestMs": 28
+  },
+  {
+    "timestamp": "2026-12-02T14:45:12.446Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "same-field",
+    "run": 1,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 35
+  },
+  {
+    "timestamp": "2026-12-02T14:45:12.830Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "same-field",
+    "run": 2,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 223,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 28
+  },
+  {
+    "timestamp": "2026-12-02T14:45:13.199Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "same-field",
+    "run": 3,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 30
+  },
+  {
+    "timestamp": "2026-12-02T15:52:26.307Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "different-field",
+    "run": 1,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": false,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 112,
+      "service_type": "TEST-1",
+      "is_cancelled": 1
+    },
+    "slowestMs": 115
+  },
+  {
+    "timestamp": "2026-12-02T15:52:26.690Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "different-field",
+    "run": 2,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": false,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 112,
+      "service_type": "TEST-2",
+      "is_cancelled": 1
+    },
+    "slowestMs": 28
+  },
+  {
+    "timestamp": "2026-12-02T15:52:27.071Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "different-field",
+    "run": 3,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": false,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 112,
+      "service_type": "TEST-3",
+      "is_cancelled": 1
+    },
+    "slowestMs": 37
+  },
+  {
+    "timestamp": "2026-12-02T15:52:27.525Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "same-field",
+    "run": 1,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 63
+  },
+  {
+    "timestamp": "2026-12-02T15:52:27.890Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "same-field",
+    "run": 2,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 34
+  },
+  {
+    "timestamp": "2026-12-02T15:52:28.257Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "READ COMMITTED",
+    "scenario": "same-field",
+    "run": 3,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 31
+  },
+  {
+    "timestamp": "2026-12-02T15:52:28.624Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "different-field",
+    "run": 1,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": false,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 112,
+      "service_type": "TEST-1",
+      "is_cancelled": 1
+    },
+    "slowestMs": 32
+  },
+  {
+    "timestamp": "2026-12-02T15:52:29.011Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "different-field",
+    "run": 2,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": false,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 112,
+      "service_type": "TEST-2",
+      "is_cancelled": 1
+    },
+    "slowestMs": 42
+  },
+  {
+    "timestamp": "2026-12-02T15:52:29.436Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "different-field",
+    "run": 3,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": false,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 112,
+      "service_type": "TEST-3",
+      "is_cancelled": 1
+    },
+    "slowestMs": 63
+  },
+  {
+    "timestamp": "2026-12-02T15:52:29.827Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "same-field",
+    "run": 1,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 43
+  },
+  {
+    "timestamp": "2026-12-02T15:52:30.362Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "same-field",
+    "run": 2,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 49
+  },
+  {
+    "timestamp": "2026-12-02T15:52:30.754Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "REPEATABLE READ",
+    "scenario": "same-field",
+    "run": 3,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 112,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 41
+  },
+  {
+    "timestamp": "2026-12-02T15:52:31.143Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "different-field",
+    "run": 1,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": false,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 112,
+      "service_type": "TEST-1",
+      "is_cancelled": 1
+    },
+    "slowestMs": 35
+  },
+  {
+    "timestamp": "2026-12-02T15:52:31.517Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "different-field",
+    "run": 2,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": false,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 112,
+      "service_type": "TEST-2",
+      "is_cancelled": 1
+    },
+    "slowestMs": 32
+  },
+  {
+    "timestamp": "2026-12-02T15:52:31.906Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "different-field",
+    "run": 3,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": false,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": null,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 112,
+      "service_type": "TEST-3",
+      "is_cancelled": 1
+    },
+    "slowestMs": 39
+  },
+  {
+    "timestamp": "2026-12-02T15:52:32.291Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "same-field",
+    "run": 1,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 38
+  },
+  {
+    "timestamp": "2026-12-02T15:52:32.680Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "same-field",
+    "run": 2,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 334,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 37
+  },
+  {
+    "timestamp": "2026-12-02T15:52:33.069Z",
+    "codeLabel": "after-fix",
+    "isolationLevel": "SERIALIZABLE",
+    "scenario": "same-field",
+    "run": 3,
+    "pass": true,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "deadlocks": 0,
+    "lockTimeouts": 0,
+    "queuedForRecovery": 0,
+    "newPendingLogRows": 0,
+    "lostUpdate": null,
+    "lostFields": [],
+    "finalIsOneOfSubmitted": true,
+    "nodesAgree": true,
+    "countConsistent": true,
+    "final": {
+      "max_delay": 223,
+      "service_type": "Intercity",
+      "is_cancelled": 0
+    },
+    "slowestMs": 36
+  }
+]
