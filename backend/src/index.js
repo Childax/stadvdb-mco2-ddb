@@ -8,6 +8,7 @@ const morgan = require('morgan');
 const { closeAllPools } = require('./config/db');
 const clusterRoutes = require('./routes/cluster');
 const servicesRoutes = require('./routes/services');
+const { recoverNode, getPendingLogs } = require('./services/recovery');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -30,7 +31,27 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/cluster', clusterRoutes);
 app.use('/api/services', servicesRoutes);
 
-// TODO (Step 3 & Step 4 Teammates): Mount concurrency & crash-recovery simulation routes here.
+// Step 4: view pending logs stored on this node
+app.get('/api/recovery/pending', async (_req, res) => {
+  try {
+    res.json(await getPendingLogs());
+  } catch (err) {
+    res.status(500).json({ error: err.code || err.message });
+  }
+});
+
+// Step 4: replay missed writes into a recovered node
+app.post('/api/recovery/:node', async (req, res) => {
+  const { node } = req.params;
+  if (!['node1', 'node2', 'node3'].includes(node)) {
+    return res.status(400).json({ error: 'Invalid node' });
+  }
+  try {
+    res.json(await recoverNode(node));
+  } catch (err) {
+    res.status(500).json({ error: err.code || err.message });
+  }
+});
 
 const server = app.listen(PORT, () => {
   console.log(`[${NODE_ROLE}] Backend listening on port ${PORT}`);

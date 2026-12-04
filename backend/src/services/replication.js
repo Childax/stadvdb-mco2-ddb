@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { currentNodeRole } = require('../config/db');
+const { getPool, currentNodeRole } = require('../config/db');
 const { getTargetNodes, getFragmentNode, isFragmentChanged } = require('../utils/sharding');
 const { withTransaction, DEFAULT_ISOLATION_LEVEL, lockRow } = require('./concurrency');
 const { logPendingReplication } = require('./recovery');
@@ -143,6 +143,53 @@ async function writeAndReplicate({
 
 const ALLOWED_KEYS = ['service_date', 'service_type', 'origin_station', 'max_delay', 'is_cancelled'];
 
+const CONNECTION_ERRORS = ['ECONNREFUSED', 'ETIMEDOUT', 'EHOSTUNREACH', 'PROTOCOL_CONNECTION_LOST'];
+
+// Fallback when Node 1 is down: lock and update the fragment, then log for Node 1
+async function updateWithoutCentral({ serviceId, patch, isolationLevel }) {
+  let unreachable = null;
+
+  for (const node of ['node2', 'node3']) {
+    try {
+      const result = await withTransaction(node, async (conn) => {
+        const current = await lockRow(conn, serviceId);
+        if (!current) return null;
+        if (patch.service_date && patch.service_date !== current.service_date) {
+          throw new Error('Date changes are not allowed while Node 1 is down');
+        }
+        const merged = { ...current, ...patch };
+        await conn.query(
+          `UPDATE train_services SET service_type = ?, origin_station = ?, max_delay = ?, is_cancelled = ?
+           WHERE service_id = ?`,
+          [merged.service_type, merged.origin_station, merged.max_delay, merged.is_cancelled, serviceId]
+        );
+        const txId = crypto.randomUUID();
+        const log = await logPendingReplication({
+          txId, sourceNode: node, targetNode: 'node1',
+          operation: 'UPDATE', serviceId, payload: merged,
+        });
+        if (!log.logged) throw new Error(`Logging failed: ${log.error}`);
+        return {
+          txId, originNode: currentNodeRole,
+          targetNodes: { central: 'node1', fragment: node },
+          applied: [{ node, operation: 'UPDATE', affectedRows: 1 }],
+          queuedForRecovery: [{ node: 'node1', operation: 'UPDATE', ...log }],
+          record: merged,
+        };
+      }, isolationLevel);
+      if (result) return result;
+    } catch (err) {
+      if (!CONNECTION_ERRORS.includes(err.code)) throw err;
+      unreachable = err;
+    }
+  }
+
+  if (unreachable) throw unreachable;
+  const err = new Error(`Service "${serviceId}" not found`);
+  err.code = 'NOT_FOUND';
+  throw err;
+}
+
 async function updateWithLock({ serviceId, patch, isolationLevel = DEFAULT_ISOLATION_LEVEL }) {
   patch = patch || {};
   const invalidKeys = Object.keys(patch).filter((k) => !ALLOWED_KEYS.includes(k));
@@ -150,6 +197,12 @@ async function updateWithLock({ serviceId, patch, isolationLevel = DEFAULT_ISOLA
     const err = new Error(`Invalid patch keys: ${invalidKeys.join(', ')}`);
     err.code = 'INVALID_PATCH';
     throw err;
+  }
+
+  try {
+    await getPool('node1').query('SELECT 1');
+  } catch (_err) {
+    return updateWithoutCentral({ serviceId, patch, isolationLevel });
   }
 
   const txId = crypto.randomUUID();
@@ -188,49 +241,39 @@ async function updateWithLock({ serviceId, patch, isolationLevel = DEFAULT_ISOLA
         ]
       : [{ node: newFragment, operation: 'UPDATE', record: merged }];
 
+    // Queue a missed write; throwing here rolls back Node 1
+    const queue = async (step, operation, payload, reason) => {
+      const logResult = await logPendingReplication({
+        txId,
+        sourceNode: currentNodeRole,
+        targetNode: step.node,
+        operation,
+        serviceId,
+        payload,
+      });
+      if (!logResult.logged) throw new Error(`Logging failed: ${logResult.error}`);
+      queuedForRecovery.push({ node: step.node, operation, error: reason, ...logResult });
+    };
+
     for (const step of steps) {
+      let res;
       try {
-        const res = await applyOperationOnNode(step.node, {
+        res = await applyOperationOnNode(step.node, {
           operation: step.operation,
           record: step.record,
           serviceId,
           isolationLevel,
         });
-        applied.push({ node: step.node, operation: step.operation, ...res });
-
-        // An UPDATE that touched 0 rows means the fragment is missing the row.
-        // INSERT is an upsert, so queue it as INSERT to repair.
-        if (step.operation === 'UPDATE' && res.affectedRows === 0) {
-          const logResult = await logPendingReplication({
-            txId,
-            sourceNode: currentNodeRole,
-            targetNode: step.node,
-            operation: 'INSERT',
-            serviceId,
-            payload: merged,
-          });
-          queuedForRecovery.push({
-            node: step.node,
-            operation: 'INSERT',
-            error: 'ROW_MISSING_ON_FRAGMENT',
-            ...logResult,
-          });
-        }
       } catch (err) {
-        const logResult = await logPendingReplication({
-          txId,
-          sourceNode: currentNodeRole,
-          targetNode: step.node,
-          operation: step.operation,
-          serviceId,
-          payload: step.record ?? merged,
-        });
-        queuedForRecovery.push({
-          node: step.node,
-          operation: step.operation,
-          error: err.code || err.message,
-          ...logResult,
-        });
+        await queue(step, step.operation, step.record ?? merged, err.code || err.message);
+        continue;
+      }
+      applied.push({ node: step.node, operation: step.operation, ...res });
+
+      // An UPDATE that touched 0 rows means the fragment is missing the row.
+      // INSERT is an upsert, so queue it as INSERT to repair.
+      if (step.operation === 'UPDATE' && res.affectedRows === 0) {
+        await queue(step, 'INSERT', merged, 'ROW_MISSING_ON_FRAGMENT');
       }
     }
   }, isolationLevel);
