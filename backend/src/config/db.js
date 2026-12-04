@@ -29,6 +29,7 @@ function createPoolForNode(nodeKey) {
     connectTimeout: 3000,
     dateStrings: true,
     enableKeepAlive: true,
+    ssl: { rejectUnauthorized: false },
     ...(serverPublicKey && { serverPublicKey }),
   });
 }
