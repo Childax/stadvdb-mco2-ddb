@@ -1,5 +1,7 @@
-const mysql = require('mysql2/promise');
-const { currentNodeRole, nodes } = require('./nodes');
+const mysql = require("mysql2/promise");
+const fs = require("fs");
+const path = require("path");
+const { currentNodeRole, nodes } = require("./nodes");
 
 const NODE_KEYS = Object.keys(nodes);
 const pools = {};
@@ -9,6 +11,11 @@ function createPoolForNode(nodeKey) {
   if (!cfg) {
     throw new Error(`Unknown node key: ${nodeKey}`);
   }
+
+  const serverPublicKey = fs.readFileSync(
+    path.join(__dirname, "../../certs", `${nodeKey}_public_key.pem`),
+    "utf8",
+  );
 
   return mysql.createPool({
     host: cfg.host,
@@ -20,7 +27,9 @@ function createPoolForNode(nodeKey) {
     connectionLimit: 10,
     queueLimit: 0,
     connectTimeout: 3000,
-    dateStrings: true, // Keep DATE columns as 'YYYY-MM-DD' strings for deterministic sharding
+    dateStrings: true,
+    enableKeepAlive: true,
+    serverPublicKey,
   });
 }
 
@@ -39,7 +48,9 @@ async function pingNode(nodeKey) {
   const start = Date.now();
   try {
     const pool = getPool(nodeKey);
-    const [[row]] = await pool.query('SELECT COUNT(*) AS rowCount FROM train_services');
+    const [[row]] = await pool.query(
+      "SELECT COUNT(*) AS rowCount FROM train_services",
+    );
     return {
       node: nodeKey,
       name: nodes[nodeKey].name,
@@ -65,7 +76,7 @@ async function pingNode(nodeKey) {
 
 async function closeAllPools() {
   await Promise.all(
-    Object.values(pools).map((pool) => pool.end().catch(() => {}))
+    Object.values(pools).map((pool) => pool.end().catch(() => {})),
   );
 }
 

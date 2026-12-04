@@ -54,3 +54,6 @@ desktop.ini
 
 # Temporary test outputs
 tests/results/*.temp.json
+
+# Local MySQL RSA public keys
+backend/certs/
