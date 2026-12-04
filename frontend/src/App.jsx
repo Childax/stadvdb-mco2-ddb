@@ -1,9 +1,92 @@
 import { useEffect, useState } from "react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  HelpCircle,
+  RefreshCw,
+  Search,
+  XCircle,
+} from "lucide-react";
 
 const NODE_INFO = [
-  { key: "node1", label: "Node 1", type: "Central Database" },
-  { key: "node2", label: "Node 2", type: "Fragment A" },
-  { key: "node3", label: "Node 3", type: "Fragment B" },
+  {
+    key: "node1",
+    label: "Node 1",
+    type: "Central Database",
+    description: "Keeps every record.",
+  },
+  {
+    key: "node2",
+    label: "Node 2",
+    type: "Fragment A",
+    description: "Keeps one part of the records.",
+  },
+  {
+    key: "node3",
+    label: "Node 3",
+    type: "Fragment B",
+    description: "Keeps the other part of the records.",
+  },
+];
+
+/*
+  Test cases 1-7.
+  Nothing in the current frontend runs these yet, so none are connected.
+  When you have the real trigger functions, set `onRun` on the matching entry
+  (example: onRun: runCase1). Without `onRun`, the button stays disabled and
+  the case shows "Not connected yet".
+  Titles and descriptions are placeholders. Change them to match your spec.
+*/
+const TEST_CASES = [
+  {
+    id: 1,
+    title: "Reading at the same time",
+    description: "Several nodes read the same record at once.",
+    onRun: null,
+  },
+  {
+    id: 2,
+    title: "Reading while someone edits",
+    description: "One node edits a record while others are reading it.",
+    onRun: null,
+  },
+  {
+    id: 3,
+    title: "Editing at the same time",
+    description: "Two nodes try to edit the same record together.",
+    onRun: null,
+  },
+  {
+    id: 4,
+    title: "Main database goes down",
+    description: "The central node stops responding.",
+    onRun: null,
+  },
+  {
+    id: 5,
+    title: "A fragment node goes down",
+    description: "Node 2 or Node 3 stops responding.",
+    onRun: null,
+  },
+  {
+    id: 6,
+    title: "Catching up after a restart",
+    description: "A node comes back and gets in sync again.",
+    onRun: null,
+  },
+  {
+    id: 7,
+    title: "Copying changes across nodes",
+    description: "A change on one node shows up on the others.",
+    onRun: null,
+  },
+];
+
+const VIEW_OPTIONS = [
+  { key: "all", label: "All nodes" },
+  { key: "node1", label: "Node 1" },
+  { key: "node2", label: "Node 2" },
+  { key: "node3", label: "Node 3" },
 ];
 
 function formatDate(date) {
@@ -11,14 +94,30 @@ function formatDate(date) {
   return new Date(`${date}T00:00:00`).toLocaleDateString();
 }
 
+// online: true = Online, false = Offline, undefined = Unknown
 function StatusBadge({ online }) {
+  if (online === true) {
+    return (
+      <span className="inline-flex items-center gap-1 text-sm font-medium text-green-700">
+        <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+        Online
+      </span>
+    );
+  }
+
+  if (online === false) {
+    return (
+      <span className="inline-flex items-center gap-1 text-sm font-medium text-red-700">
+        <XCircle className="h-4 w-4" aria-hidden="true" />
+        Offline
+      </span>
+    );
+  }
+
   return (
-    <span
-      className={`rounded-full px-3 py-1 text-xs font-semibold ${
-        online ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"
-      }`}
-    >
-      {online ? "● Online" : "● Offline"}
+    <span className="inline-flex items-center gap-1 text-sm font-medium text-slate-500">
+      <HelpCircle className="h-4 w-4" aria-hidden="true" />
+      Unknown
     </span>
   );
 }
@@ -83,56 +182,130 @@ export default function App() {
   }, [selectedNode, appliedSearch]);
 
   const onlineCount = cluster?.nodes?.filter((node) => node.online).length || 0;
+  const offlineCount =
+    cluster?.nodes?.filter((node) => !node.online).length || 0;
+
+  // Summary sentence, based only on what the backend returned
+  let health;
+  if (!cluster) {
+    health = {
+      Icon: HelpCircle,
+      title: error ? "Can't check the system" : "Checking the system...",
+      text: error ? "The dashboard can't reach the backend." : "",
+      tone: "border-slate-300 bg-white text-slate-800",
+    };
+  } else if (onlineCount === NODE_INFO.length && cluster.countConsistent) {
+    health = {
+      Icon: CheckCircle2,
+      title: "Everything is working",
+      text: "All 3 nodes are online and have matching record counts.",
+      tone: "border-green-300 bg-green-50 text-green-900",
+    };
+  } else if (onlineCount === NODE_INFO.length) {
+    health = {
+      Icon: AlertTriangle,
+      title: "Working, but check the record counts",
+      text: "All 3 nodes are online, but their record counts don't match.",
+      tone: "border-amber-300 bg-amber-50 text-amber-900",
+    };
+  } else if (onlineCount > 0) {
+    health = {
+      Icon: AlertTriangle,
+      title: "Some nodes are down",
+      text: "Part of the data may not be reachable right now.",
+      tone: "border-amber-300 bg-amber-50 text-amber-900",
+    };
+  } else {
+    health = {
+      Icon: XCircle,
+      title: "The system is down",
+      text: "None of the nodes are responding.",
+      tone: "border-red-300 bg-red-50 text-red-900",
+    };
+  }
 
   return (
-    <main className="min-h-screen bg-slate-100 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <div>
-            <p className="text-sm font-semibold text-indigo-600">
-              STADVDB MCO2
-            </p>
-            <h1 className="text-2xl font-bold">Distributed Database Monitor</h1>
+    <main className="min-h-screen bg-slate-50 text-slate-900">
+      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
+          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
+            <h1 className="text-lg font-semibold">
+              Distributed Database Monitor
+            </h1>
+            <nav className="flex gap-4 text-sm text-slate-600">
+              <a href="#nodes" className="hover:text-slate-900">
+                Nodes
+              </a>
+              <a href="#tests" className="hover:text-slate-900">
+                Test cases
+              </a>
+              <a href="#records" className="hover:text-slate-900">
+                Records
+              </a>
+            </nav>
           </div>
 
-          <button
-            onClick={loadDashboard}
-            disabled={loading}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
-          >
-            {loading ? "Refreshing..." : "↻ Refresh"}
-          </button>
+          <div className="flex items-center gap-3">
+            {lastUpdated && (
+              <span className="hidden text-sm text-slate-500 sm:inline">
+                Updated {lastUpdated.toLocaleTimeString()}
+              </span>
+            )}
+            <button
+              onClick={loadDashboard}
+              disabled={loading}
+              className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50 disabled:opacity-50"
+            >
+              <RefreshCw
+                className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
+                aria-hidden="true"
+              />
+              {loading ? "Refreshing..." : "Refresh"}
+            </button>
+          </div>
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl space-y-6 px-6 py-8">
+      <div className="mx-auto max-w-6xl space-y-10 px-5 py-8">
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-            {error}
-            <p className="mt-1 text-xs">
-              Make sure the backend and database nodes are running.
+          <div
+            role="alert"
+            className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+          >
+            <p className="font-medium">{error}</p>
+            <p className="mt-1">
+              Check that the backend and database nodes are running.
             </p>
           </div>
         )}
 
-        {/* Cluster Overview */}
+        {/* Summary */}
         <section>
-          <div className="mb-4 flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-bold">Cluster Overview</h2>
-              <p className="text-sm text-slate-500">
-                Live status of the distributed database nodes
-              </p>
+          <div
+            className={`flex items-start gap-4 rounded-md border p-5 ${health.tone}`}
+          >
+            <health.Icon className="mt-1 h-7 w-7 shrink-0" aria-hidden="true" />
+            <div className="flex-1">
+              <p className="text-xl font-semibold">{health.title}</p>
+              {health.text && <p className="mt-1 text-sm">{health.text}</p>}
             </div>
-
             {cluster && (
-              <span className="text-sm text-slate-500">
-                {onlineCount}/3 nodes online
-              </span>
+              <p className="shrink-0 text-right text-sm">
+                <span className="block">{onlineCount} online</span>
+                <span className="block">{offlineCount} offline</span>
+              </p>
             )}
           </div>
+        </section>
 
-          <div className="grid gap-4 md:grid-cols-3">
+        {/* Nodes */}
+        <section id="nodes" className="scroll-mt-20">
+          <h2 className="text-lg font-semibold">Nodes</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            The records are stored in three separate databases, called nodes.
+          </p>
+
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
             {NODE_INFO.map((info) => {
               const node = cluster?.nodes?.find(
                 (item) => item.node === info.key,
@@ -141,157 +314,199 @@ export default function App() {
               return (
                 <div
                   key={info.key}
-                  className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                  className="rounded-md border border-slate-200 bg-white p-4"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="font-bold">{info.label}</h3>
-                      <p className="text-sm text-slate-500">{info.type}</p>
+                      <h3 className="font-semibold">{info.label}</h3>
+                      <p className="text-sm text-slate-600">{info.type}</p>
                     </div>
-
-                    {node && <StatusBadge online={node.online} />}
+                    <StatusBadge online={node ? node.online : undefined} />
                   </div>
 
-                  <div className="mt-6 grid grid-cols-2 gap-4">
-                    <div>
-                      <p className="text-xs text-slate-500">Total Records</p>
-                      <p className="mt-1 text-2xl font-bold">
+                  <p className="mt-3 text-sm text-slate-600">
+                    {info.description}
+                  </p>
+
+                  <dl className="mt-4 space-y-1 text-sm">
+                    <div className="flex justify-between">
+                      <dt className="text-slate-600">Records</dt>
+                      <dd className="font-semibold">
                         {node?.rowCount?.toLocaleString() ?? "—"}
-                      </p>
+                      </dd>
                     </div>
-
-                    <div>
-                      <p className="text-xs text-slate-500">Latency</p>
-                      <p className="mt-1 text-2xl font-bold">
+                    <div className="flex justify-between">
+                      <dt className="text-slate-600">Response time</dt>
+                      <dd className="font-semibold">
                         {node ? `${node.latencyMs} ms` : "—"}
-                      </p>
+                      </dd>
                     </div>
-                  </div>
+                  </dl>
 
                   {node?.error && (
-                    <p className="mt-3 text-xs text-red-600">{node.error}</p>
+                    <p className="mt-3 text-sm text-red-700">{node.error}</p>
                   )}
                 </div>
               );
             })}
           </div>
-        </section>
-
-        {/* Consistency */}
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="font-bold">Cluster Consistency</h2>
-
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <span
-              className={`rounded-full px-3 py-1 text-sm font-semibold ${
-                cluster?.countConsistent
-                  ? "bg-green-100 text-green-700"
-                  : "bg-amber-100 text-amber-700"
-              }`}
-            >
-              {cluster
-                ? cluster.countConsistent
-                  ? "Record counts consistent"
-                  : "Record counts inconsistent or a node is offline"
-                : "Checking cluster..."}
-            </span>
-
-            {lastUpdated && (
-              <span className="text-xs text-slate-500">
-                Last updated: {lastUpdated.toLocaleTimeString()}
-              </span>
-            )}
-          </div>
 
           {cluster?.fragmentationRule && (
-            <div className="mt-4 rounded-lg bg-slate-50 p-4 text-sm">
-              <p className="font-semibold">Fragmentation Rule</p>
-              <p className="mt-2 text-slate-600">
-                Column: {cluster.fragmentationRule.column}
-              </p>
-              <p className="text-slate-600">
-                Cutoff: {cluster.fragmentationRule.cutoff}
-              </p>
-              <p className="mt-2 text-slate-600">
-                Node 2: {cluster.fragmentationRule.node2}
-              </p>
-              <p className="text-slate-600">
-                Node 3: {cluster.fragmentationRule.node3}
-              </p>
-            </div>
+            <details className="mt-4 rounded-md border border-slate-200 bg-white p-4 text-sm">
+              <summary className="cursor-pointer font-medium">
+                How are records split between Node 2 and Node 3?
+              </summary>
+              <div className="mt-3 space-y-1 text-slate-700">
+                <p>Records are split by: {cluster.fragmentationRule.column}</p>
+                <p>Cutoff: {cluster.fragmentationRule.cutoff}</p>
+                <p>Node 2: {cluster.fragmentationRule.node2}</p>
+                <p>Node 3: {cluster.fragmentationRule.node3}</p>
+              </div>
+            </details>
           )}
         </section>
 
-        {/* Database Records */}
-        <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div className="border-b border-slate-200 p-5">
-            <h2 className="font-bold">Database Records</h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Inspect train service records across the distributed database.
-            </p>
+        {/* Test cases */}
+        <section id="tests" className="scroll-mt-20">
+          <h2 className="text-lg font-semibold">Test cases</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Seven situations that show how the system handles problems. Cases
+            marked "Not connected yet" can't be run from here.
+          </p>
+
+          <ul className="mt-4 divide-y divide-slate-200 rounded-md border border-slate-200 bg-white">
+            {TEST_CASES.map((testCase) => {
+              const connected = typeof testCase.onRun === "function";
+
+              return (
+                <li
+                  key={testCase.id}
+                  className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3"
+                >
+                  <span className="w-14 text-sm font-semibold text-slate-500">
+                    Case {testCase.id}
+                  </span>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium">{testCase.title}</p>
+                    <p className="text-sm text-slate-600">
+                      {testCase.description}
+                    </p>
+                  </div>
+
+                  <span className="text-sm text-slate-500">
+                    {connected ? "Ready" : "Not connected yet"}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={connected ? testCase.onRun : undefined}
+                    disabled={!connected}
+                    className="rounded-md bg-slate-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
+                  >
+                    Run
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <p className="mt-3 text-sm text-slate-600">
+            Results will show up here once a test case has been run.
+          </p>
+        </section>
+
+        {/* Records */}
+        <section id="records" className="scroll-mt-20">
+          <h2 className="text-lg font-semibold">Records</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Each row is one train service. Pick a node to see what it stores.
+          </p>
+
+          <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div
+              role="group"
+              aria-label="Choose which node to view"
+              className="inline-flex self-start overflow-hidden rounded-md border border-slate-300 bg-white text-sm"
+            >
+              {VIEW_OPTIONS.map((option) => (
+                <button
+                  key={option.key}
+                  type="button"
+                  onClick={() => setSelectedNode(option.key)}
+                  aria-pressed={selectedNode === option.key}
+                  className={`px-4 py-2 font-medium ${
+                    selectedNode === option.key
+                      ? "bg-slate-900 text-white"
+                      : "text-slate-700 hover:bg-slate-50"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
 
             <form
               onSubmit={(event) => {
                 event.preventDefault();
                 setAppliedSearch(search);
               }}
-              className="mt-4 flex flex-col gap-3 sm:flex-row"
+              className="flex flex-1 gap-2 md:max-w-md"
             >
-              <input
-                type="text"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search service ID, station, or service type..."
-                className="min-w-0 flex-1 rounded-lg border border-slate-300 px-4 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-              />
-
-              <select
-                value={selectedNode}
-                onChange={(event) => setSelectedNode(event.target.value)}
-                className="rounded-lg border border-slate-300 px-4 py-2 text-sm outline-none focus:border-indigo-500"
-              >
-                <option value="all">All Nodes (Distributed View)</option>
-                <option value="node1">Node 1 - Central</option>
-                <option value="node2">Node 2 - Fragment A</option>
-                <option value="node3">Node 3 - Fragment B</option>
-              </select>
-
+              <div className="relative min-w-0 flex-1">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                  aria-hidden="true"
+                />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Search by ID, station, or type"
+                  aria-label="Search records"
+                  className="w-full rounded-md border border-slate-300 py-2 pl-9 pr-3 text-sm outline-none focus:border-slate-500"
+                />
+              </div>
               <button
                 type="submit"
-                className="rounded-lg bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-700"
+                className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
               >
                 Search
               </button>
             </form>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="mt-4 overflow-x-auto rounded-md border border-slate-200 bg-white">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+              <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
                 <tr>
-                  <th className="px-5 py-3">Service ID</th>
-                  <th className="px-5 py-3">Date</th>
-                  <th className="px-5 py-3">Service Type</th>
-                  <th className="px-5 py-3">Origin Station</th>
-                  <th className="px-5 py-3">Max Delay</th>
-                  <th className="px-5 py-3">Cancelled</th>
+                  <th className="px-4 py-3 font-medium">Service ID</th>
+                  <th className="px-4 py-3 font-medium">Date</th>
+                  <th className="px-4 py-3 font-medium">Service type</th>
+                  <th className="px-4 py-3 font-medium">Origin station</th>
+                  <th className="px-4 py-3 font-medium">Max delay</th>
+                  <th className="px-4 py-3 font-medium">Cancelled</th>
                 </tr>
               </thead>
 
               <tbody className="divide-y divide-slate-100">
                 {services.map((service) => (
                   <tr key={service.service_id} className="hover:bg-slate-50">
-                    <td className="whitespace-nowrap px-5 py-4 font-medium">
+                    <td className="whitespace-nowrap px-4 py-3 font-medium">
                       {service.service_id}
                     </td>
-                    <td className="whitespace-nowrap px-5 py-4">
+                    <td className="whitespace-nowrap px-4 py-3">
                       {formatDate(service.service_date)}
                     </td>
-                    <td className="px-5 py-4">{service.service_type}</td>
-                    <td className="px-5 py-4">{service.origin_station}</td>
-                    <td className="px-5 py-4">{service.max_delay}</td>
-                    <td className="px-5 py-4">
-                      {Number(service.is_cancelled) === 1 ? "Yes" : "No"}
+                    <td className="px-4 py-3">{service.service_type}</td>
+                    <td className="px-4 py-3">{service.origin_station}</td>
+                    <td className="px-4 py-3">{service.max_delay}</td>
+                    <td className="px-4 py-3">
+                      {Number(service.is_cancelled) === 1 ? (
+                        <span className="font-medium text-red-700">Yes</span>
+                      ) : (
+                        "No"
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -300,9 +515,9 @@ export default function App() {
                   <tr>
                     <td
                       colSpan="6"
-                      className="px-5 py-10 text-center text-slate-500"
+                      className="px-4 py-10 text-center text-slate-600"
                     >
-                      No records found.
+                      No records found. Try a different search or another node.
                     </td>
                   </tr>
                 )}
@@ -311,9 +526,9 @@ export default function App() {
                   <tr>
                     <td
                       colSpan="6"
-                      className="px-5 py-10 text-center text-slate-500"
+                      className="px-4 py-10 text-center text-slate-600"
                     >
-                      Loading database records...
+                      Loading records...
                     </td>
                   </tr>
                 )}
@@ -321,9 +536,9 @@ export default function App() {
             </table>
           </div>
 
-          <div className="border-t border-slate-200 px-5 py-3 text-xs text-slate-500">
-            Showing {services.length} records (maximum 50 per request)
-          </div>
+          <p className="mt-3 text-sm text-slate-600">
+            Showing {services.length} records (up to 50 at a time)
+          </p>
         </section>
       </div>
     </main>

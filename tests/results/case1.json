@@ -154,5 +154,89 @@
       "node1"
     ],
     "slowestMs": 16
+  },
+  {
+    "timestamp": "2026-12-04T13:12:31.808Z",
+    "run": 1,
+    "pass": false,
+    "allOk": false,
+    "sameRowEverywhere": true,
+    "countConsistent": true,
+    "distinctRowVersions": 1,
+    "servedBy": [
+      "node1",
+      null
+    ],
+    "slowestMs": 36
+  },
+  {
+    "timestamp": "2026-12-04T13:12:31.817Z",
+    "run": 2,
+    "pass": false,
+    "allOk": false,
+    "sameRowEverywhere": true,
+    "countConsistent": true,
+    "distinctRowVersions": 1,
+    "servedBy": [
+      "node1",
+      null
+    ],
+    "slowestMs": 3
+  },
+  {
+    "timestamp": "2026-12-04T13:12:31.822Z",
+    "run": 3,
+    "pass": false,
+    "allOk": false,
+    "sameRowEverywhere": true,
+    "countConsistent": true,
+    "distinctRowVersions": 1,
+    "servedBy": [
+      "node1",
+      null
+    ],
+    "slowestMs": 3
+  },
+  {
+    "timestamp": "2026-12-04T13:40:01.363Z",
+    "run": 1,
+    "pass": true,
+    "allOk": true,
+    "sameRowEverywhere": true,
+    "countConsistent": true,
+    "distinctRowVersions": 1,
+    "servedBy": [
+      "node1",
+      "node2"
+    ],
+    "slowestMs": 41
+  },
+  {
+    "timestamp": "2026-12-04T13:40:01.377Z",
+    "run": 2,
+    "pass": true,
+    "allOk": true,
+    "sameRowEverywhere": true,
+    "countConsistent": true,
+    "distinctRowVersions": 1,
+    "servedBy": [
+      "node1",
+      "node2"
+    ],
+    "slowestMs": 9
+  },
+  {
+    "timestamp": "2026-12-04T13:40:01.386Z",
+    "run": 3,
+    "pass": true,
+    "allOk": true,
+    "sameRowEverywhere": true,
+    "countConsistent": true,
+    "distinctRowVersions": 1,
+    "servedBy": [
+      "node1",
+      "node2"
+    ],
+    "slowestMs": 6
   }
 ]
