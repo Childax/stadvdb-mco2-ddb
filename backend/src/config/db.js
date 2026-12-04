@@ -12,10 +12,10 @@ function createPoolForNode(nodeKey) {
     throw new Error(`Unknown node key: ${nodeKey}`);
   }
 
-  const serverPublicKey = fs.readFileSync(
-    path.join(__dirname, "../../certs", `${nodeKey}_public_key.pem`),
-    "utf8",
-  );
+  const certPath = path.join(__dirname, "../../certs", `${nodeKey}_public_key.pem`);
+  const serverPublicKey = fs.existsSync(certPath)
+    ? fs.readFileSync(certPath, "utf8")
+    : undefined;
 
   return mysql.createPool({
     host: cfg.host,
@@ -29,7 +29,7 @@ function createPoolForNode(nodeKey) {
     connectTimeout: 3000,
     dateStrings: true,
     enableKeepAlive: true,
-    serverPublicKey,
+    ...(serverPublicKey && { serverPublicKey }),
   });
 }
 
