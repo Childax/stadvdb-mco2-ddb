@@ -9,14 +9,17 @@
  *         BASE_URL=http://10.20.200.159:3001 node tests/recovery_test.js node1
  * node2/3: BASE_URL defaults to the central backend http://127.0.0.1:3001 (run on artemis)
  *
- * The script does NOT stop MySQL itself. It pauses and tells you when to run
- * `systemctl stop mysql` / `systemctl start mysql` on the target VM, then
- * verifies everything through the backend API. Every run is appended to
+ * AUTO=1 : the script runs `systemctl stop mysql` / `systemctl start mysql` itself,
+ *          so run it ON THE VM OF THE TARGET NODE (node1 -> artemis, node2 -> athena,
+ *          node3 -> hera). For node2/node3 then use BASE_URL=http://10.20.200.158:3001.
+ * no AUTO: it pauses and asks you to run those commands on the target VM.
+ * Either way everything is verified through the backend API. Every run is appended to
  * tests/results/recovery_case*.json. It creates N test rows (service_id RT-...-k,
  * N = CONCURRENT env var, default 5), written CONCURRENTLY (all requests fired at
  * the same moment) while the target node is down, and deletes them at the end.
  */
 const readline = require('readline');
+const { execSync } = require('child_process');
 const { sleep, timedRequest, logResult } = require('./helpers');
 
 const target = process.argv[2];
@@ -42,6 +45,16 @@ const FIELDS = ['service_date', 'service_type', 'origin_station', 'max_delay', '
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 const ask = (q) =>
   new Promise((resolve) => rl.question(`\n>>> ${q}\n    Press Enter when done... `, () => resolve()));
+
+const AUTO = process.env.AUTO === '1';
+let mysqlStopped = false;
+async function mysqlCtl(action) {
+  if (!AUTO) return ask(`On ${VM[target]} run:  systemctl ${action} mysql`);
+  console.log(`\n>>> AUTO: systemctl ${action} mysql (on this VM)`);
+  execSync(`systemctl ${action} mysql`, { stdio: 'inherit' });
+  mysqlStopped = action === 'stop';
+  return null;
+}
 
 const checks = [];
 function check(caseName, name, ok, detail = '') {
@@ -123,7 +136,7 @@ async function main() {
 
   // ---------- failure case (1 or 3) ----------
   console.log(`\n=== ${failCase}: write via ${role} while ${target} is down ===`);
-  await ask(`On ${VM[target]} run:  systemctl stop mysql`);
+  await mysqlCtl('stop');
   const down = await waitForNode(target, false);
   must(check(failCase, `${target} reported offline by /api/cluster/status`, !!down),
     `${target} still online. Aborting (nothing written).`);
@@ -174,7 +187,7 @@ async function main() {
 
   // ---------- recovery case (2 or 4) ----------
   console.log(`\n=== ${recCase}: ${target} comes back and the missed writes are replayed ===`);
-  await ask(`On ${VM[target]} run:  systemctl start mysql`);
+  await mysqlCtl('start');
   const up = await waitForNode(target, true);
   must(check(recCase, `${target} reported online again`, !!up), `${target} still offline. Start MySQL and rerun.`);
 
@@ -239,6 +252,10 @@ main()
     process.exitCode = 1;
   })
   .finally(() => {
+    if (AUTO && mysqlStopped) {
+      try { execSync('systemctl start mysql', { stdio: 'inherit' }); console.log('AUTO: MySQL restarted (safety).'); }
+      catch (e) { console.error('AUTO: could not restart MySQL - run systemctl start mysql'); }
+    }
     rl.close();
     const failed = checks.filter((c) => !c.ok);
     console.log(`\nSUMMARY: ${checks.length - failed.length}/${checks.length} checks passed`);
