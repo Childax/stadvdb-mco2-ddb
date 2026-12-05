@@ -171,6 +171,7 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
+
 router.put('/:id', async (req, res) => {
   try {
     const body = req.body || {};
@@ -208,14 +209,48 @@ router.put('/:id', async (req, res) => {
       return res.status(400).json({ error: 'Nothing to update' });
     }
 
-    const result = await updateWithLock({
-      serviceId: req.params.id,
-      patch,
-      isolationLevel: body.isolationLevel || req.query.isolationLevel,
-    });
+    let result;
+    let node1Online = true;
+
+    // Check if the central node is available.
+    try {
+      await getPool('node1').query('SELECT 1');
+    } catch (err) {
+      node1Online = false;
+    }
+
+    if (node1Online) {
+      // Keep the existing locking approach when Node 1 is available.
+      result = await updateWithLock({
+        serviceId: req.params.id,
+        patch,
+        isolationLevel: body.isolationLevel || req.query.isolationLevel,
+      });
+    } else {
+      // If Node 1 is offline, update through an available fragment.
+      const found = await findRowAcrossNodes(req.params.id);
+
+      if (!found) {
+        return res.status(404).json({
+          error: `Service "${req.params.id}" not found`,
+        });
+      }
+
+      const updatedRecord = {
+        ...found.row,
+        ...patch,
+      };
+
+      result = await writeAndReplicate({
+        operation: 'UPDATE',
+        record: updatedRecord,
+        oldRecord: found.row,
+        serviceId: req.params.id,
+        isolationLevel: body.isolationLevel || req.query.isolationLevel,
+      });
+    }
 
     if (result.applied.length === 0) {
-      //existing 503 body here if it differs
       return res.status(503).json({
         error: 'Update could not be applied on any node',
         ...result,
@@ -228,13 +263,10 @@ router.put('/:id', async (req, res) => {
       ...result,
     });
   } catch (err) {
-    if (err.code === 'NOT_FOUND') {
-      return res.status(400).json({ error: err.message, code: err.code });
-    }
-    if (err.code === 'INVALID_PATCH') {
-      return res.status(400).json({ error: err.message, code: err.code });
-    }
-    return res.status(400).json({ error: err.message, code: err.code });
+    return res.status(400).json({
+      error: err.message,
+      code: err.code,
+    });
   }
 });
 

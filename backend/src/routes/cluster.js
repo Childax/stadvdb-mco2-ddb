@@ -1,6 +1,14 @@
 const express = require('express');
-const { NODE_KEYS, currentNodeRole, getPool, pingNode } = require('../config/db');
+const {
+  NODE_KEYS,
+  currentNodeRole,
+  getPool,
+  pingNode,
+  IS_NODE_ONLINE,
+  setNodeOnline,
+} = require('../config/db');
 const { FRAGMENTATION_CUTOFF } = require('../utils/sharding');
+const { recoverNode } = require('../services/recovery');
 
 const router = express.Router();
 
@@ -62,6 +70,132 @@ router.get('/nodes/:nodeKey/services', async (req, res) => {
       node: nodeKey,
       error: `Node "${nodeKey}" is unreachable`,
       detail: err.code || err.message,
+    });
+  }
+});
+
+/**
+ * POST /api/cluster/nodes/:nodeKey/status
+ * Simulates a node going online or offline.
+ */
+router.post('/nodes/:nodeKey/status', (req, res) => {
+  const { nodeKey } = req.params;
+  const { online } = req.body;
+
+  if (!NODE_KEYS.includes(nodeKey)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid node key.',
+    });
+  }
+
+  if (typeof online !== 'boolean') {
+    return res.status(400).json({
+      success: false,
+      message: 'The online field must be true or false.',
+    });
+  }
+
+  setNodeOnline(nodeKey, online);
+
+  return res.json({
+    success: true,
+    node: nodeKey,
+    online: IS_NODE_ONLINE[nodeKey],
+    message: `${nodeKey} is now ${online ? 'online' : 'offline'} (simulated).`,
+  });
+});
+
+
+/**
+ * POST /api/cluster/nodes/:nodeKey/status
+ * Simulates a node going online or offline.
+ */
+router.post('/nodes/:nodeKey/status', (req, res) => {
+  const { nodeKey } = req.params;
+  const { online } = req.body;
+
+  if (!NODE_KEYS.includes(nodeKey)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid node key.',
+    });
+  }
+
+  if (typeof online !== 'boolean') {
+    return res.status(400).json({
+      success: false,
+      message: 'The online field must be true or false.',
+    });
+  }
+
+  setNodeOnline(nodeKey, online);
+
+  return res.json({
+    success: true,
+    node: nodeKey,
+    online: IS_NODE_ONLINE[nodeKey],
+    message: `${nodeKey} is now ${online ? 'online' : 'offline'} (simulated).`,
+  });
+});
+
+/**
+ * POST /api/cluster/recover/:nodeKey
+ * Replays pending operations from other nodes
+ * onto the recovered target node.
+ */
+router.post('/recover/:nodeKey', async (req, res) => {
+  const { nodeKey } = req.params;
+
+  if (!NODE_KEYS.includes(nodeKey)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid node key.',
+    });
+  }
+
+  try {
+    // Check whether the recovered node is reachable.
+    const targetStatus = await pingNode(nodeKey);
+
+    if (!targetStatus.online) {
+      return res.status(503).json({
+        success: false,
+        message: `${nodeKey} is still offline.`,
+      });
+    }
+
+    const recoveryResults = [];
+
+    // Check every other node for pending operations
+    // intended for the recovered node.
+    for (const sourceNode of NODE_KEYS) {
+      if (sourceNode === nodeKey) continue;
+
+      try {
+        const result = await recoverNode(nodeKey, sourceNode);
+        recoveryResults.push(result);
+      } catch (err) {
+        recoveryResults.push({
+          sourceNode,
+          targetNode: nodeKey,
+          error: err.code || err.message,
+        });
+      }
+    }
+
+    return res.json({
+      success: true,
+      message: `Recovery process completed for ${nodeKey}.`,
+      targetNode: nodeKey,
+      recoveryResults,
+    });
+
+  } catch (err) {
+    return res.status(500).json({
+      success: false,
+      message: 'Recovery process failed.',
+      error: err.code || err.message,
     });
   }
 });

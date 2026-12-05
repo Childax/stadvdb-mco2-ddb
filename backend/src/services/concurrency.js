@@ -1,4 +1,4 @@
-const { getPool } = require('../config/db');
+const { getPool, IS_NODE_ONLINE } = require('../config/db');
 
 /**
  * Concurrency Control Service (Step 3 Hook)
@@ -33,6 +33,11 @@ function resolveIsolationLevel(level) {
  */
 async function withTransaction(nodeKey, workFn, isolationLevel = DEFAULT_ISOLATION_LEVEL) {
   const level = resolveIsolationLevel(isolationLevel);
+
+  if (!IS_NODE_ONLINE[nodeKey]) {
+    throw new Error(`Node ${nodeKey} is simulated offline.`);
+  }
+  
   const pool = getPool(nodeKey);
   const conn = await pool.getConnection();
 

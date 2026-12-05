@@ -3,72 +3,7 @@ const { currentNodeRole } = require('../config/db');
 const { getTargetNodes, getFragmentNode, isFragmentChanged } = require('../utils/sharding');
 const { withTransaction, DEFAULT_ISOLATION_LEVEL, lockRow } = require('./concurrency');
 const { logPendingReplication } = require('./recovery');
-
-/**
- * Replication & Distributed Write Service (Step 2 Routing + Step 3/4 Hooks)
- *
- * Routes every write to BOTH:
- *   1. Node 1 (Central)
- *   2. The owning fragment node (Node 2 if service_date < '2025-07-01', else Node 3)
- */
-
-async function applyOperationOnNode(nodeKey, { operation, record, serviceId, isolationLevel }) {
-  return withTransaction(
-    nodeKey,
-    async (conn) => {
-      if (operation === 'INSERT') {
-        await conn.query(
-          `INSERT INTO train_services
-             (service_id, service_date, service_type, origin_station, max_delay, is_cancelled)
-           VALUES (?, ?, ?, ?, ?, ?)
-           ON DUPLICATE KEY UPDATE
-             service_date = VALUES(service_date),
-             service_type = VALUES(service_type),
-             origin_station = VALUES(origin_station),
-             max_delay = VALUES(max_delay),
-             is_cancelled = VALUES(is_cancelled)`,
-          [
-            record.service_id,
-            record.service_date,
-            record.service_type,
-            record.origin_station,
-            record.max_delay,
-            record.is_cancelled,
-          ]
-        );
-        return { affectedRows: 1 };
-      }
-
-      if (operation === 'UPDATE') {
-        const [result] = await conn.query(
-          `UPDATE train_services
-           SET service_date = ?, service_type = ?, origin_station = ?, max_delay = ?, is_cancelled = ?
-           WHERE service_id = ?`,
-          [
-            record.service_date,
-            record.service_type,
-            record.origin_station,
-            record.max_delay,
-            record.is_cancelled,
-            serviceId,
-          ]
-        );
-        return { affectedRows: result.affectedRows };
-      }
-
-      if (operation === 'DELETE') {
-        const [result] = await conn.query(
-          'DELETE FROM train_services WHERE service_id = ?',
-          [serviceId]
-        );
-        return { affectedRows: result.affectedRows };
-      }
-
-      throw new Error(`Unsupported operation: ${operation}`);
-    },
-    isolationLevel
-  );
-}
+const { applyOperationOnNode } = require('./operationExecutor');
 
 /**
  * Executes a distributed INSERT, UPDATE, or DELETE across Central + owning Fragment.
