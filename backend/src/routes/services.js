@@ -12,6 +12,8 @@ const {
   updateWithLock 
 } = require('../services/replication');
 
+const { generateReport } = require('../services/reports');
+
 const router = express.Router();
 
 /**
