@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const DEFAULT_URLS = ['http://127.0.0.1:3001', 'http://127.0.0.1:3002', 'http://127.0.0.1:3003'];
+const DEFAULT_URLS = ['http://10.20.200.158:3001', 'http://10.20.200.159:3001', 'http://10.20.200.157:3001'];
 const NODE_URLS = process.env.NODE_URLS ? process.env.NODE_URLS.split(',') : DEFAULT_URLS;
 
 // Real row from db/node2_fragment/seed.sql (2025-01-01, so it lives on Node 1 + Node 2).
