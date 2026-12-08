@@ -32,5 +32,8 @@
     "react",
     "stadvdb"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "recharts": "^3.11.3"
+  }
 }

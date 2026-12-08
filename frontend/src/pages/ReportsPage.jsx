@@ -1,6 +1,17 @@
 import { useEffect, useState } from "react";
 import { AlertTriangle, RefreshCw, Loader2 } from "lucide-react";
 import { getReport } from "../api/services"; // adjust path
+import {
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+} from "recharts";
 
 function StatCard({ label, value }) {
   return (
@@ -52,6 +63,43 @@ function DataTable({ headers, children }) {
   );
 }
 
+const COLORS = { "On time": "#16a34a", Delayed: "#f59e0b", Cancelled: "#dc2626" };
+
+function SimplePie({ data = [] }) {
+  const visible = data.filter((d) => d.value > 0);
+  if (!visible.length) return <p className="text-sm text-slate-400">No data</p>;
+  return (
+    <div className="h-64 w-full">
+      <ResponsiveContainer>
+        <PieChart>
+          <Pie data={visible} dataKey="value" nameKey="label" label>
+            {visible.map((d) => (
+              <Cell key={d.label} fill={COLORS[d.label] || "#64748b"} />
+            ))}
+          </Pie>
+          <Tooltip />
+        </PieChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+function SimpleBar({ data = [], dataKey, color = "#2563eb" }) {
+  if (!data.length) return <p className="text-sm text-slate-400">No data</p>;
+  return (
+    <div className="h-64 w-full">
+      <ResponsiveContainer>
+        <BarChart data={data}>
+          <XAxis dataKey="label" tick={{ fontSize: 11 }} />
+          <YAxis allowDecimals={false} />
+          <Tooltip />
+          <Bar dataKey={dataKey} fill={color} />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
 export default function ReportsPage() {
   const [report, setReport] = useState(null);
   const [error, setError] = useState("");
@@ -93,13 +141,13 @@ export default function ReportsPage() {
     );
   }
 
-  const {
-    overview,
-    trainTypeBreakdown,
-    topOriginStations,
-    summaries,
-    completeness,
-  } = report;
+  const { 
+    overview, 
+    trainTypeBreakdown, 
+    topOriginStations, 
+    summaries, 
+    completeness, 
+    charts } = report;
 
   return (
     <div className="space-y-5">
@@ -132,6 +180,8 @@ export default function ReportsPage() {
         </div>
       )}
 
+      <SimplePie data={charts.statusDistributionPie} />
+
       <Section title="Operational Overview">
         <p className="text-sm text-slate-600">{summaries.operational}</p>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
@@ -150,6 +200,7 @@ export default function ReportsPage() {
         </div>
       </Section>
 
+      <SimpleBar data={charts.trainTypeBar} dataKey="totalServices" />
       <Section title="Breakdown by Train Type">
         <DataTable
           headers={["Type", "Services", "Avg max delay (min)", "Cancelled"]}
@@ -166,6 +217,7 @@ export default function ReportsPage() {
         <Findings items={summaries.trainTypes} />
       </Section>
 
+      <SimpleBar data={charts.topStationsBar} dataKey="totalServices" />
       <Section title="Top 10 Origin Stations">
         <DataTable headers={["Station", "Services", "Avg max delay (min)"]}>
           {topOriginStations.map((s) => (
