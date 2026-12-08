@@ -234,37 +234,14 @@ export default function ReportsPage() {
       </Section>
 
       <Section title="Data Completeness">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            {completeness.complete ? (
-              <>
-                <span className="h-2.5 w-2.5 rounded-full bg-green-500" />
-                <span className="text-sm font-semibold text-green-700">
-                  Complete
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
-                <span className="text-sm font-semibold text-amber-700">
-                  Incomplete / Unverified
-                </span>
-              </>
-            )}
-          </div>
-          <span className="text-xs text-slate-500">
-            {completeness.nodesQueried?.length || 0} of 3 nodes queried
-          </span>
-        </div>
-
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="text-sm text-slate-600">
           {completeness.complete
-            ? "All 3 database nodes are online and consistent."
-            : completeness.message}
+            ? "All nodes responded. Report data is complete."
+            : "Some nodes did not respond. Report data may be incomplete."}
         </p>
 
         {completeness.unavailableNodes?.length > 0 && (
-          <p className="mt-2 text-sm text-amber-700">
+          <p className="text-sm text-slate-600">
             Unavailable nodes: {completeness.unavailableNodes.join(", ")}
           </p>
         )}
