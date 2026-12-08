@@ -2,16 +2,19 @@ import { useState } from "react";
 import {
   LayoutDashboard,
   List,
+  BarChart3,
   TrainFront,
   CheckCircle2,
   X,
 } from "lucide-react";
 import DashboardPage from "./pages/DashboardPage";
 import RecordsPage from "./pages/RecordsPage";
+import ReportsPage from "./pages/ReportsPage";
 
 const NAV = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "records", label: "Train Records", icon: List },
+  { id: "reports", label: "Reports", icon: BarChart3 },
 ];
 
 export default function App() {
@@ -82,27 +85,9 @@ export default function App() {
             <DashboardPage goToRecords={() => setPage("records")} />
           )}
           {page === "records" && <RecordsPage notify={notify} />}
+          {page === "reports" && <ReportsPage />}
         </main>
       </div>
     </div>
   );
 }
-
-// ==========================================
-// APPLICATION NAVIGATION
-// ==========================================
-
-// 1. IMPORT REPORTS PAGE
-// Import ReportsPage component.
-
-// 2. SIDEBAR NAVIGATION
-// Add Reports navigation item.
-// Use the existing navigation style.
-
-// 3. PAGE ROUTING
-// Connect Reports navigation to ReportsPage.
-
-// 4. PRESERVE EXISTING FUNCTIONALITY
-// Keep Dashboard.
-// Keep Train Records.
-// Preserve existing navigation and routes.

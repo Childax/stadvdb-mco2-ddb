@@ -70,27 +70,72 @@ router.get('/', async (req, res) => {
 // REPORTS API ROUTE
 // ==========================================
 
-// 1. IMPORT REPORT SERVICE
-// Import the report generation function.
+/**
+ * GET /api/services/reports
+ * Returns operational overview, train type breakdown, top 10 origin stations,
+ * chart-ready datasets, written summaries, and data completeness status.
+ * Must stay registered BEFORE GET /:id.
+ */
+router.get('/reports', async (req, res) => {
+  try {
+    const report = await generateReport();
 
-// 2. GET /api/services/reports
-// Request complete report data from Reports Service.
+    if (!report) {
+      return res.status(500).json({ error: 'Report service returned no data' });
+    }
 
-// 3. RESPONSE
-// Return operational overview.
-// Return train type breakdown.
-// Return top 10 origin stations.
-// Return chart-ready datasets.
-// Return written summaries.
-// Return data completeness status.
+    const {
+      overview,
+      trainTypeBreakdown,
+      topOriginStations,
+      charts,
+      summaries,
+      completeness,
+    } = report;
 
-// 4. ERROR HANDLING
-// Handle database connection errors.
-// Handle incomplete report data.
-// Handle unexpected report generation errors.
+    // Incomplete data: some nodes were unreachable or sections are missing
+    const isIncomplete =
+      !overview ||
+      !trainTypeBreakdown ||
+      !topOriginStations ||
+      !charts ||
+      !summaries ||
+      (completeness && completeness.complete === false);
 
-// IMPORTANT:
-// Register this route BEFORE GET /:id.
+    const body = {
+      overview,
+      trainTypeBreakdown,
+      topOriginStations: (topOriginStations || []).slice(0, 10),
+      charts,
+      summaries,
+      completeness: completeness || { complete: !isIncomplete },
+    };
+
+    // 206 signals a partial report; 200 means everything is present
+    return res.status(isIncomplete ? 206 : 200).json(body);
+  } catch (err) {
+    // Database connection errors
+    const connectionCodes = [
+      'ECONNREFUSED',
+      'ETIMEDOUT',
+      'PROTOCOL_CONNECTION_LOST',
+      'ER_ACCESS_DENIED_ERROR',
+      'ENOTFOUND',
+    ];
+    if (connectionCodes.includes(err.code)) {
+      return res.status(503).json({
+        error: 'Database connection error while generating report',
+        detail: err.message,
+      });
+    }
+
+    // Unexpected report generation errors
+    return res.status(500).json({
+      error: 'Failed to generate report',
+      detail: err.message,
+    });
+  }
+});
 
 
 /**
