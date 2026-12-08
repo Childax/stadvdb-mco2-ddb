@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   LayoutDashboard,
   List,
-  FileText,
+  BarChart3,
   TrainFront,
   CheckCircle2,
   X,
@@ -14,7 +14,7 @@ import ReportsPage from "./pages/ReportsPage";
 const NAV = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "records", label: "Train Records", icon: List },
-  { id: "reports", label: "Reports", icon: FileText },
+  { id: "reports", label: "Reports", icon: BarChart3 },
 ];
 
 export default function App() {
