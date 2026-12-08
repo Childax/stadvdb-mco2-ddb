@@ -87,3 +87,22 @@ export default function App() {
     </div>
   );
 }
+
+// ==========================================
+// APPLICATION NAVIGATION
+// ==========================================
+
+// 1. IMPORT REPORTS PAGE
+// Import ReportsPage component.
+
+// 2. SIDEBAR NAVIGATION
+// Add Reports navigation item.
+// Use the existing navigation style.
+
+// 3. PAGE ROUTING
+// Connect Reports navigation to ReportsPage.
+
+// 4. PRESERVE EXISTING FUNCTIONALITY
+// Keep Dashboard.
+// Keep Train Records.
+// Preserve existing navigation and routes.

@@ -66,6 +66,33 @@ router.get('/', async (req, res) => {
   }
 });
 
+// ==========================================
+// REPORTS API ROUTE
+// ==========================================
+
+// 1. IMPORT REPORT SERVICE
+// Import the report generation function.
+
+// 2. GET /api/services/reports
+// Request complete report data from Reports Service.
+
+// 3. RESPONSE
+// Return operational overview.
+// Return train type breakdown.
+// Return top 10 origin stations.
+// Return chart-ready datasets.
+// Return written summaries.
+// Return data completeness status.
+
+// 4. ERROR HANDLING
+// Handle database connection errors.
+// Handle incomplete report data.
+// Handle unexpected report generation errors.
+
+// IMPORTANT:
+// Register this route BEFORE GET /:id.
+
+
 /**
  * GET /api/services/:id
  * Transparently fetches a single service by service_id from any available node.
