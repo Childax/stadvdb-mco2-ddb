@@ -484,5 +484,626 @@
     "seesCommit": true,
     "nodesAgree": true,
     "countConsistent": true
+  },
+  {
+    "timestamp": "2026-12-08T06:23:48.209Z",
+    "isolationLevel": "READ COMMITTED",
+    "run": 1,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 4,
+    "rawReaderFirstRead": 1,
+    "rawReaderSecondRead": 101,
+    "nonRepeatableRead": true,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T06:24:21.296Z",
+    "isolationLevel": "READ COMMITTED",
+    "run": 2,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 5,
+    "rawReaderFirstRead": 1,
+    "rawReaderSecondRead": 101,
+    "nonRepeatableRead": true,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T06:24:54.418Z",
+    "isolationLevel": "READ COMMITTED",
+    "run": 3,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 4,
+    "rawReaderFirstRead": 1,
+    "rawReaderSecondRead": 101,
+    "nonRepeatableRead": true,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T06:25:27.509Z",
+    "isolationLevel": "REPEATABLE READ",
+    "run": 1,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 3,
+    "rawReaderFirstRead": 1,
+    "rawReaderSecondRead": 1,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T06:26:00.610Z",
+    "isolationLevel": "REPEATABLE READ",
+    "run": 2,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 3,
+    "rawReaderFirstRead": 1,
+    "rawReaderSecondRead": 1,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T06:30:34.098Z",
+    "isolationLevel": "READ COMMITTED",
+    "run": 1,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 2,
+    "rawReaderFirstRead": 1,
+    "rawReaderSecondRead": 101,
+    "nonRepeatableRead": true,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T06:31:07.185Z",
+    "isolationLevel": "READ COMMITTED",
+    "run": 2,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 3,
+    "rawReaderFirstRead": 1,
+    "rawReaderSecondRead": 101,
+    "nonRepeatableRead": true,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T06:31:40.295Z",
+    "isolationLevel": "READ COMMITTED",
+    "run": 3,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 2,
+    "rawReaderFirstRead": 1,
+    "rawReaderSecondRead": 101,
+    "nonRepeatableRead": true,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T06:32:13.385Z",
+    "isolationLevel": "REPEATABLE READ",
+    "run": 1,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 3,
+    "rawReaderFirstRead": 1,
+    "rawReaderSecondRead": 1,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T06:32:46.483Z",
+    "isolationLevel": "REPEATABLE READ",
+    "run": 2,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 3,
+    "rawReaderFirstRead": 1,
+    "rawReaderSecondRead": 1,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T06:33:19.578Z",
+    "isolationLevel": "REPEATABLE READ",
+    "run": 3,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 3,
+    "rawReaderFirstRead": 1,
+    "rawReaderSecondRead": 1,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T06:33:52.680Z",
+    "isolationLevel": "SERIALIZABLE",
+    "run": 1,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": true,
+    "rawReaderWaitedMs": 1513,
+    "rawReaderFirstRead": 101,
+    "rawReaderSecondRead": 101,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T06:34:25.775Z",
+    "isolationLevel": "SERIALIZABLE",
+    "run": 2,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": true,
+    "rawReaderWaitedMs": 1511,
+    "rawReaderFirstRead": 101,
+    "rawReaderSecondRead": 101,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T06:34:58.887Z",
+    "isolationLevel": "SERIALIZABLE",
+    "run": 3,
+    "pass": false,
+    "original": 1,
+    "updated": 101,
+    "appReadersBefore": [
+      null,
+      null,
+      null
+    ],
+    "rawReaderBlocked": true,
+    "rawReaderWaitedMs": 1515,
+    "rawReaderFirstRead": 101,
+    "rawReaderSecondRead": 101,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      null,
+      null,
+      null
+    ],
+    "noDirtyRead": false,
+    "seesCommit": false,
+    "nodesAgree": true,
+    "countConsistent": null
+  },
+  {
+    "timestamp": "2026-12-08T15:24:56.629Z",
+    "isolationLevel": "READ COMMITTED",
+    "run": 1,
+    "pass": true,
+    "original": 99,
+    "updated": 199,
+    "appReadersBefore": [
+      99,
+      99,
+      99
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 1,
+    "rawReaderFirstRead": 99,
+    "rawReaderSecondRead": 199,
+    "nonRepeatableRead": true,
+    "appReadersAfter": [
+      199,
+      199,
+      199
+    ],
+    "noDirtyRead": true,
+    "seesCommit": true,
+    "nodesAgree": true,
+    "countConsistent": true
+  },
+  {
+    "timestamp": "2026-12-08T15:24:58.175Z",
+    "isolationLevel": "READ COMMITTED",
+    "run": 2,
+    "pass": true,
+    "original": 99,
+    "updated": 199,
+    "appReadersBefore": [
+      99,
+      99,
+      99
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 1,
+    "rawReaderFirstRead": 99,
+    "rawReaderSecondRead": 199,
+    "nonRepeatableRead": true,
+    "appReadersAfter": [
+      199,
+      199,
+      199
+    ],
+    "noDirtyRead": true,
+    "seesCommit": true,
+    "nodesAgree": true,
+    "countConsistent": true
+  },
+  {
+    "timestamp": "2026-12-08T15:24:59.715Z",
+    "isolationLevel": "READ COMMITTED",
+    "run": 3,
+    "pass": true,
+    "original": 99,
+    "updated": 199,
+    "appReadersBefore": [
+      99,
+      99,
+      99
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 1,
+    "rawReaderFirstRead": 99,
+    "rawReaderSecondRead": 199,
+    "nonRepeatableRead": true,
+    "appReadersAfter": [
+      199,
+      199,
+      199
+    ],
+    "noDirtyRead": true,
+    "seesCommit": true,
+    "nodesAgree": true,
+    "countConsistent": true
+  },
+  {
+    "timestamp": "2026-12-08T15:25:01.281Z",
+    "isolationLevel": "REPEATABLE READ",
+    "run": 1,
+    "pass": true,
+    "original": 99,
+    "updated": 199,
+    "appReadersBefore": [
+      99,
+      99,
+      99
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 0,
+    "rawReaderFirstRead": 99,
+    "rawReaderSecondRead": 99,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      199,
+      199,
+      199
+    ],
+    "noDirtyRead": true,
+    "seesCommit": true,
+    "nodesAgree": true,
+    "countConsistent": true
+  },
+  {
+    "timestamp": "2026-12-08T15:25:02.816Z",
+    "isolationLevel": "REPEATABLE READ",
+    "run": 2,
+    "pass": true,
+    "original": 99,
+    "updated": 199,
+    "appReadersBefore": [
+      99,
+      99,
+      99
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 0,
+    "rawReaderFirstRead": 99,
+    "rawReaderSecondRead": 99,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      199,
+      199,
+      199
+    ],
+    "noDirtyRead": true,
+    "seesCommit": true,
+    "nodesAgree": true,
+    "countConsistent": true
+  },
+  {
+    "timestamp": "2026-12-08T15:25:04.348Z",
+    "isolationLevel": "REPEATABLE READ",
+    "run": 3,
+    "pass": true,
+    "original": 99,
+    "updated": 199,
+    "appReadersBefore": [
+      99,
+      99,
+      99
+    ],
+    "rawReaderBlocked": false,
+    "rawReaderWaitedMs": 0,
+    "rawReaderFirstRead": 99,
+    "rawReaderSecondRead": 99,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      199,
+      199,
+      199
+    ],
+    "noDirtyRead": true,
+    "seesCommit": true,
+    "nodesAgree": true,
+    "countConsistent": true
+  },
+  {
+    "timestamp": "2026-12-08T15:25:05.880Z",
+    "isolationLevel": "SERIALIZABLE",
+    "run": 1,
+    "pass": true,
+    "original": 99,
+    "updated": 199,
+    "appReadersBefore": [
+      99,
+      99,
+      99
+    ],
+    "rawReaderBlocked": true,
+    "rawReaderWaitedMs": 1504,
+    "rawReaderFirstRead": 199,
+    "rawReaderSecondRead": 199,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      199,
+      199,
+      199
+    ],
+    "noDirtyRead": true,
+    "seesCommit": true,
+    "nodesAgree": true,
+    "countConsistent": true
+  },
+  {
+    "timestamp": "2026-12-08T15:25:07.415Z",
+    "isolationLevel": "SERIALIZABLE",
+    "run": 2,
+    "pass": true,
+    "original": 99,
+    "updated": 199,
+    "appReadersBefore": [
+      99,
+      99,
+      99
+    ],
+    "rawReaderBlocked": true,
+    "rawReaderWaitedMs": 1502,
+    "rawReaderFirstRead": 199,
+    "rawReaderSecondRead": 199,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      199,
+      199,
+      199
+    ],
+    "noDirtyRead": true,
+    "seesCommit": true,
+    "nodesAgree": true,
+    "countConsistent": true
+  },
+  {
+    "timestamp": "2026-12-08T15:25:08.955Z",
+    "isolationLevel": "SERIALIZABLE",
+    "run": 3,
+    "pass": true,
+    "original": 99,
+    "updated": 199,
+    "appReadersBefore": [
+      99,
+      99,
+      99
+    ],
+    "rawReaderBlocked": true,
+    "rawReaderWaitedMs": 1505,
+    "rawReaderFirstRead": 199,
+    "rawReaderSecondRead": 199,
+    "nonRepeatableRead": false,
+    "appReadersAfter": [
+      199,
+      199,
+      199
+    ],
+    "noDirtyRead": true,
+    "seesCommit": true,
+    "nodesAgree": true,
+    "countConsistent": true
   }
 ]

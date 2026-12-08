@@ -9,10 +9,15 @@
  *         BASE_URL=http://10.20.200.159:3001 node tests/recovery_test.js node1
  * node2/3: BASE_URL defaults to the central backend http://127.0.0.1:3001 (run on artemis)
  *
- * AUTO=1 : the script runs `systemctl stop mysql` / `systemctl start mysql` itself,
+ * AUTO=1 : the script stops / starts the target node's database itself,
  *          so run it ON THE VM OF THE TARGET NODE (node1 -> artemis, node2 -> athena,
  *          node3 -> hera). For node2/node3 then use BASE_URL=http://10.20.200.158:3001.
  * no AUTO: it pauses and asks you to run those commands on the target VM.
+ *
+ * DB_MODE=docker (default): uses `docker stop|start stadvdb-mco2-db`
+ *                           (deployment via docker-compose.node.yml)
+ * DB_MODE=systemctl       : uses `systemctl stop|start mysql` (MySQL installed directly on the VM)
+ * DB_CONTAINER            : container name override (default stadvdb-mco2-db)
  * Either way everything is verified through the backend API. Every run is appended to
  * tests/results/recovery_case*.json. It creates N test rows (service_id RT-...-k,
  * N = CONCURRENT env var, default 5), written CONCURRENTLY (all requests fired at
@@ -47,11 +52,16 @@ const ask = (q) =>
   new Promise((resolve) => rl.question(`\n>>> ${q}\n    Press Enter when done... `, () => resolve()));
 
 const AUTO = process.env.AUTO === '1';
+const DB_MODE = process.env.DB_MODE || 'docker';
+const DB_CONTAINER = process.env.DB_CONTAINER || 'stadvdb-mco2-db';
+const dbCmd = (action) =>
+  DB_MODE === 'systemctl' ? `systemctl ${action} mysql` : `docker ${action} ${DB_CONTAINER}`;
+
 let mysqlStopped = false;
 async function mysqlCtl(action) {
-  if (!AUTO) return ask(`On ${VM[target]} run:  systemctl ${action} mysql`);
-  console.log(`\n>>> AUTO: systemctl ${action} mysql (on this VM)`);
-  execSync(`systemctl ${action} mysql`, { stdio: 'inherit' });
+  if (!AUTO) return ask(`On ${VM[target]} run:  ${dbCmd(action)}`);
+  console.log(`\n>>> AUTO: ${dbCmd(action)} (on this VM)`);
+  execSync(dbCmd(action), { stdio: 'inherit' });
   mysqlStopped = action === 'stop';
   return null;
 }
@@ -77,7 +87,7 @@ async function status() {
   return (await api('GET', '/api/cluster/status')).body;
 }
 
-async function waitForNode(node, wantOnline, tries = 10) {
+async function waitForNode(node, wantOnline, tries = 20) {
   for (let i = 0; i < tries; i++) {
     const s = await status();
     const n = s && s.nodes && s.nodes.find((x) => x.node === node);
@@ -189,7 +199,7 @@ async function main() {
   console.log(`\n=== ${recCase}: ${target} comes back and the missed writes are replayed ===`);
   await mysqlCtl('start');
   const up = await waitForNode(target, true);
-  must(check(recCase, `${target} reported online again`, !!up), `${target} still offline. Start MySQL and rerun.`);
+  must(check(recCase, `${target} reported online again`, !!up), `${target} still offline. Start the database and rerun.`);
 
   const before = await rowsOn(target);
   check(recCase, `rows are still missing on ${target} before recovery`, before.every((x) => !x.row),
@@ -248,13 +258,13 @@ async function main() {
 main()
   .catch((err) => {
     console.error(`\nABORTED: ${err.message}`);
-    console.error(`If you stopped MySQL, restart it on ${VM[target]}:  systemctl start mysql`);
+    console.error(`If you stopped the database, restart it on ${VM[target]}:  ${dbCmd('start')}`);
     process.exitCode = 1;
   })
   .finally(() => {
     if (AUTO && mysqlStopped) {
-      try { execSync('systemctl start mysql', { stdio: 'inherit' }); console.log('AUTO: MySQL restarted (safety).'); }
-      catch (e) { console.error('AUTO: could not restart MySQL - run systemctl start mysql'); }
+      try { execSync(dbCmd('start'), { stdio: 'inherit' }); console.log('AUTO: database restarted (safety).'); }
+      catch (e) { console.error(`AUTO: could not restart the database - run ${dbCmd('start')}`); }
     }
     rl.close();
     const failed = checks.filter((c) => !c.ok);

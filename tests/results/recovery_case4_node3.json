@@ -1,0 +1,193 @@
+[
+  {
+    "timestamp": "2026-12-08T15:31:24.923Z",
+    "target": "node3",
+    "baseUrl": "http://10.20.200.158:3001",
+    "serviceIds": [
+      "RT-1796743879072-1",
+      "RT-1796743879072-2",
+      "RT-1796743879072-3",
+      "RT-1796743879072-4",
+      "RT-1796743879072-5"
+    ],
+    "attempts": 1,
+    "recovery": {
+      "status": 200,
+      "ms": 68,
+      "body": {
+        "targetNode": "node3",
+        "applied": [
+          {
+            "source": "node1",
+            "logId": 21
+          },
+          {
+            "source": "node1",
+            "logId": 22
+          },
+          {
+            "source": "node1",
+            "logId": 23
+          },
+          {
+            "source": "node1",
+            "logId": 24
+          },
+          {
+            "source": "node1",
+            "logId": 25
+          },
+          {
+            "source": "node1",
+            "logId": 26
+          },
+          {
+            "source": "node1",
+            "logId": 27
+          },
+          {
+            "source": "node1",
+            "logId": 28
+          },
+          {
+            "source": "node1",
+            "logId": 29
+          },
+          {
+            "source": "node1",
+            "logId": 30
+          }
+        ],
+        "failed": [],
+        "unreachableSources": []
+      }
+    },
+    "rowsOnTargetAfter": [
+      {
+        "service_id": "RT-1796743879072-1",
+        "service_date": "2025-09-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796743879072-2",
+        "service_date": "2025-09-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796743879072-3",
+        "service_date": "2025-09-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796743879072-4",
+        "service_date": "2025-09-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796743879072-5",
+        "service_date": "2025-09-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      }
+    ],
+    "rowsOnReference": [
+      {
+        "service_id": "RT-1796743879072-1",
+        "service_date": "2025-09-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796743879072-2",
+        "service_date": "2025-09-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796743879072-3",
+        "service_date": "2025-09-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796743879072-4",
+        "service_date": "2025-09-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796743879072-5",
+        "service_date": "2025-09-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      }
+    ],
+    "pendingAfter": [],
+    "clusterStatus": {
+      "currentNodeRole": "node1",
+      "fragmentationRule": {
+        "column": "service_date",
+        "cutoff": "2025-07-01",
+        "node1": "ALL rows (Central)",
+        "node2": "service_date < '2025-07-01'",
+        "node3": "service_date >= '2025-07-01'"
+      },
+      "allOnline": true,
+      "countConsistent": true,
+      "nodes": [
+        {
+          "node": "node1",
+          "name": "Node 1 (Central)",
+          "host": "10.20.200.158",
+          "port": 3306,
+          "online": true,
+          "rowCount": 20005,
+          "latencyMs": 2
+        },
+        {
+          "node": "node2",
+          "name": "Node 2 (Fragment 1)",
+          "host": "10.20.200.159",
+          "port": 3306,
+          "online": true,
+          "rowCount": 10000,
+          "latencyMs": 2
+        },
+        {
+          "node": "node3",
+          "name": "Node 3 (Fragment 2)",
+          "host": "10.20.200.157",
+          "port": 3306,
+          "online": true,
+          "rowCount": 10005,
+          "latencyMs": 1
+        }
+      ],
+      "timestamp": "2026-12-08T15:31:24.923Z"
+    }
+  }
+]
