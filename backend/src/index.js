@@ -8,6 +8,7 @@ const morgan = require('morgan');
 const { closeAllPools } = require('./config/db');
 const clusterRoutes = require('./routes/cluster');
 const servicesRoutes = require('./routes/services');
+const reportsRoutes = require('./routes/reports');
 const { recoverNode, getPendingLogs } = require('./services/recovery');
 
 const app = express();
@@ -30,6 +31,9 @@ app.get('/api/health', (_req, res) => {
 // Step 2: Cluster status & distributed CRUD routes with horizontal sharding
 app.use('/api/cluster', clusterRoutes);
 app.use('/api/services', servicesRoutes);
+
+// Text-based reports (served by Node 1, or Node 2 + Node 3 when Node 1 is down)
+app.use('/api/reports', reportsRoutes);
 
 // Step 4: view pending logs stored on this node
 app.get('/api/recovery/pending', async (_req, res) => {

@@ -2,16 +2,19 @@ import { useState } from "react";
 import {
   LayoutDashboard,
   List,
+  FileText,
   TrainFront,
   CheckCircle2,
   X,
 } from "lucide-react";
 import DashboardPage from "./pages/DashboardPage";
 import RecordsPage from "./pages/RecordsPage";
+import ReportsPage from "./pages/ReportsPage";
 
 const NAV = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "records", label: "Train Records", icon: List },
+  { id: "reports", label: "Reports", icon: FileText },
 ];
 
 export default function App() {
@@ -82,6 +85,7 @@ export default function App() {
             <DashboardPage goToRecords={() => setPage("records")} />
           )}
           {page === "records" && <RecordsPage notify={notify} />}
+          {page === "reports" && <ReportsPage />}
         </main>
       </div>
     </div>

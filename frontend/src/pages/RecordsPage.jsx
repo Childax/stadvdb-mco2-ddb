@@ -1,334 +1,344 @@
 import { useCallback, useEffect, useState } from "react";
-import { Pencil, Plus, Search, Trash2 } from "lucide-react";
-import ServiceForm from "../components/common/ServiceForm";
-import {
-  createService,
-  updateService,
-  deleteService,
-  listServices,
-  wasQueued,
-} from "../api/services";
+import { Download, RefreshCw } from "lucide-react";
+import { getReports } from "../api/reports";
 import { formatDate } from "../utils/dateUtils";
-import { ISOLATION_LEVELS, DEFAULT_ISOLATION } from "../constants";
 
-const PAGE_SIZE = 20;
+const STATION_OPTIONS = [5, 10, 20];
 
-export default function RecordsPage({ notify }) {
-  const [search, setSearch] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
-  const [page, setPage] = useState(0);
-  const [data, setData] = useState({ rows: [], total: 0 });
+const num = (n) => (n === null || n === undefined ? "—" : Number(n).toLocaleString());
+const mins = (n) => `${num(n)} min`;
+const pct = (n) => `${Number(n).toFixed(1)}%`;
+
+function monthLabel(key) {
+  const d = new Date(`${key}-01T00:00:00`);
+  return Number.isNaN(d.getTime())
+    ? key
+    : d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+}
+
+const NODE_LABEL = { node1: "Node 1", node2: "Node 2", node3: "Node 3" };
+
+// ---------- plain-text export ----------
+function textTable(headers, rows) {
+  const widths = headers.map((h, i) =>
+    Math.max(String(h).length, ...rows.map((r) => String(r[i]).length)),
+  );
+  const line = (cells) =>
+    cells
+      .map((c, i) => (i === 0 ? String(c).padEnd(widths[i]) : String(c).padStart(widths[i])))
+      .join("  ");
+  return [line(headers), widths.map((w) => "-".repeat(w)).join("  "), ...rows.map(line)].join("\n");
+}
+
+function reportToText(r) {
+  const statRow = (label, s) => [label, num(s.services), mins(s.avgDelay), mins(s.maxDelay), num(s.cancelled), pct(s.cancelRate)];
+  const statHeaders = ["Services", "Avg delay", "Max delay", "Cancelled", "Cancel rate"];
+  const source =
+    r.source === "node1"
+      ? "Node 1 (central)"
+      : `Node 2 + Node 3 combined (Node 1 unavailable)${r.degraded ? " - PARTIAL DATA" : ""}`;
+
+  return [
+    "TRAIN SERVICES - REPORTS",
+    `Generated: ${new Date(r.generatedAt).toLocaleString()}`,
+    `Source:    ${source}`,
+    "",
+    "1. OVERALL SUMMARY",
+    textTable(
+      ["Period", ...statHeaders],
+      [statRow(`${formatDate(r.summary.firstDate)} - ${formatDate(r.summary.lastDate)}`, r.summary)],
+    ),
+    "",
+    "2. DELAYS AND CANCELLATIONS BY SERVICE TYPE",
+    textTable(["Service type", ...statHeaders], r.byServiceType.map((t) => statRow(t.key, t))),
+    "",
+    `3. TOP ${r.topStations.length} ORIGIN STATIONS (of ${num(r.stationCount)})`,
+    textTable(
+      ["#", "Station", ...statHeaders],
+      r.topStations.map((s, i) => [i + 1, ...statRow(s.key, s)]),
+    ),
+    "",
+    "4. MONTHLY SUMMARY",
+    textTable(
+      ["Month", "Stored on", ...statHeaders],
+      r.monthly.map((m) => {
+        const [label, ...rest] = statRow(monthLabel(m.key), m);
+        return [label, NODE_LABEL[m.fragment], ...rest];
+      }),
+    ),
+    "",
+    "5. DATA DISTRIBUTION CHECK",
+    textTable(
+      ["Node", "Status", "Rows", "Holds", "Misplaced", "Pending logs"],
+      r.distribution.nodes.map((n) => [
+        NODE_LABEL[n.node] || n.node,
+        n.online ? "Online" : "Offline",
+        num(n.rowCount),
+        n.rule,
+        num(n.misplacedRows),
+        num(n.pendingLogs),
+      ]),
+    ),
+    `Node 1 rows = Node 2 + Node 3: ${
+      r.distribution.allOnline ? (r.distribution.countConsistent ? "YES" : "NO") : "cannot check (a node is offline)"
+    }`,
+    "",
+  ].join("\n");
+}
+
+function downloadText(report) {
+  const blob = new Blob([reportToText(report)], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `train-reports-${report.generatedAt.slice(0, 10)}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ---------- UI pieces ----------
+function Card({ label, value, hint }) {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p className="text-xs font-semibold uppercase text-slate-400">{label}</p>
+      <p className="mt-2 text-2xl font-bold text-slate-900">{value}</p>
+      {hint && <p className="mt-1 text-xs text-slate-400">{hint}</p>}
+    </div>
+  );
+}
+
+function Section({ title, description, children, right }) {
+  return (
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="font-bold text-slate-800">{title}</h2>
+          {description && <p className="mt-1 text-sm text-slate-500">{description}</p>}
+        </div>
+        {right}
+      </div>
+      <div className="overflow-x-auto">{children}</div>
+    </section>
+  );
+}
+
+function StatsTable({ firstHeader, rows, extraHeader, extraCell, numbered }) {
+  return (
+    <table className="w-full min-w-[640px] text-left text-sm">
+      <thead className="text-xs uppercase text-slate-400">
+        <tr>
+          {numbered && <th className="py-3 pr-4">#</th>}
+          <th className="py-3 pr-4">{firstHeader}</th>
+          {extraHeader && <th className="py-3 pr-4">{extraHeader}</th>}
+          <th className="py-3 pr-4 text-right">Services</th>
+          <th className="py-3 pr-4 text-right">Avg delay</th>
+          <th className="py-3 pr-4 text-right">Max delay</th>
+          <th className="py-3 pr-4 text-right">Cancelled</th>
+          <th className="py-3 text-right">Cancel rate</th>
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-slate-100">
+        {rows.map((r, i) => (
+          <tr key={r.key} className="hover:bg-slate-50/70">
+            {numbered && <td className="py-3 pr-4 text-slate-400">{i + 1}</td>}
+            <td className="py-3 pr-4 font-medium text-slate-700">{r.label ?? r.key}</td>
+            {extraHeader && <td className="py-3 pr-4">{extraCell(r)}</td>}
+            <td className="py-3 pr-4 text-right">{num(r.services)}</td>
+            <td className="py-3 pr-4 text-right">{mins(r.avgDelay)}</td>
+            <td className="py-3 pr-4 text-right">{mins(r.maxDelay)}</td>
+            <td className="py-3 pr-4 text-right">{num(r.cancelled)}</td>
+            <td className="py-3 text-right">{pct(r.cancelRate)}</td>
+          </tr>
+        ))}
+        {rows.length === 0 && (
+          <tr>
+            <td colSpan="8" className="py-8 text-center text-slate-400">
+              No data.
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  );
+}
+
+const pill = (ok, yes, no) => (
+  <span
+    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+      ok ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"
+    }`}
+  >
+    {ok ? yes : no}
+  </span>
+);
+
+// ---------- page ----------
+export default function ReportsPage() {
+  const [stations, setStations] = useState(10);
+  const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [showForm, setShowForm] = useState(false);
-  const [editing, setEditing] = useState(null);
-  const [saving, setSaving] = useState(false);
-  const [toDelete, setToDelete] = useState(null);
-  const [isolationLevel, setIsolationLevel] = useState(DEFAULT_ISOLATION);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
-      const result = await listServices({
-        search: appliedSearch,
-        limit: PAGE_SIZE,
-        offset: page * PAGE_SIZE,
-      });
-      // landed on an empty page after a delete, step back
-      if (result.rows.length === 0 && result.total > 0 && page > 0) {
-        setPage(Math.max(Math.ceil(result.total / PAGE_SIZE) - 1, 0));
-        return;
-      }
-      setData(result);
+      setReport(await getReports({ stations }));
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
-  }, [appliedSearch, page]);
+  }, [stations]);
 
   useEffect(() => {
     load();
   }, [load]);
 
-  async function save(form) {
-    setSaving(true);
-    try {
-      const result = editing
-        ? await updateService(editing.service_id, form, isolationLevel)
-        : await createService(form, isolationLevel);
-      notify(
-        wasQueued(result)
-          ? "Saved, but some changes are still syncing."
-          : editing
-            ? "Record updated."
-            : "Record added.",
-      );
-      setShowForm(false);
-      setEditing(null);
-      load();
-    } finally {
-      setSaving(false); // errors bubble up so the form can show them
-    }
-  }
-
-  async function confirmDelete() {
-    try {
-      const result = await deleteService(toDelete.service_id, isolationLevel);
-      notify(
-        wasQueued(result)
-          ? "Deleted, but some changes are still syncing."
-          : "Record deleted.",
-      );
-      setToDelete(null);
-      load();
-    } catch (err) {
-      setError(err.message);
-      setToDelete(null);
-    }
-  }
-
-  const from = data.total === 0 ? 0 : page * PAGE_SIZE + 1;
-  const to = page * PAGE_SIZE + data.rows.length;
-  const hasNext = to < data.total;
+  const r = report;
+  const dist = r?.distribution;
 
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-slate-900">Train Records</h1>
-        <button
-          onClick={() => {
-            setEditing(null);
-            setShowForm(true);
-          }}
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
-        >
-          <Plus size={17} /> Add record
-        </button>
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Reports</h1>
+          {r && (
+            <p className="mt-1 text-sm text-slate-500">
+              Generated {new Date(r.generatedAt).toLocaleString()} · Source:{" "}
+              {r.source === "node1" ? "Node 1 (central)" : "Node 2 + Node 3 combined"}
+            </p>
+          )}
+        </div>
+        <div className="flex gap-2">
+          <button
+            onClick={load}
+            disabled={loading}
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-50"
+          >
+            <RefreshCw size={16} className={loading ? "animate-spin" : ""} /> Refresh
+          </button>
+          <button
+            onClick={() => r && downloadText(r)}
+            disabled={!r || loading}
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+          >
+            <Download size={16} /> Download .txt
+          </button>
+        </div>
       </div>
 
       {error && (
-        <p
-          role="alert"
-          className="rounded-xl bg-red-50 p-4 text-sm text-red-700"
-        >
+        <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-700">
           {error}
         </p>
       )}
-      {data.degraded && (
+      {r?.source === "fragments" && (
         <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-          Some records may be missing right now.
+          Node 1 (central) is unavailable, so these reports were built by combining Node 2 and
+          Node 3.
+          {r.degraded && " One fragment is also unreachable, so some records are missing."}
         </p>
       )}
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div className="mb-4 flex flex-wrap items-center gap-3 border-b border-slate-100 pb-4">
-          <label
-            htmlFor="isolation"
-            className="text-sm font-semibold text-slate-600"
-          >
-            Isolation level
-          </label>
-          <select
-            id="isolation"
-            value={isolationLevel}
-            onChange={(e) => setIsolationLevel(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
-          >
-            {ISOLATION_LEVELS.map((level) => (
-              <option key={level} value={level}>
-                {level}
-                {level === DEFAULT_ISOLATION ? " (default)" : ""}
-              </option>
-            ))}
-          </select>
-          <span className="text-xs text-slate-400">
-            Applies to add, edit, and delete.
-          </span>
-        </div>
-
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            setPage(0);
-            setAppliedSearch(search);
-          }}
-          className="flex gap-3"
-        >
-          <div className="relative flex-1">
-            <Search
-              size={18}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-            />
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by ID, station, or service type..."
-              className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
-            />
-          </div>
-          <button
-            type="submit"
-            className="rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white hover:bg-slate-700"
-          >
-            Search
-          </button>
-          {appliedSearch && (
-            <button
-              type="button"
-              onClick={() => {
-                setSearch("");
-                setAppliedSearch("");
-                setPage(0);
-              }}
-              className="rounded-xl border border-slate-200 px-4 text-sm font-semibold text-slate-600 hover:bg-slate-50"
-            >
-              Clear
-            </button>
-          )}
-        </form>
-
-        <div className="mt-5 overflow-x-auto">
-          <table className="w-full min-w-[800px] text-left text-sm">
-            <thead className="text-xs uppercase text-slate-400">
-              <tr>
-                <th className="py-3 pr-4">ID</th>
-                <th className="py-3 pr-4">Date</th>
-                <th className="py-3 pr-4">Type</th>
-                <th className="py-3 pr-4">Origin</th>
-                <th className="py-3 pr-4">Max delay</th>
-                <th className="py-3 pr-4">Status</th>
-                <th className="py-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {data.rows.map((s) => (
-                <tr key={s.service_id} className="hover:bg-slate-50/70">
-                  <td
-                    className="py-3 pr-4 font-mono text-xs text-slate-500"
-                    title={s.service_id}
-                  >
-                    {s.service_id.slice(0, 8)}
-                  </td>
-                  <td className="whitespace-nowrap py-3 pr-4 text-slate-500">
-                    {formatDate(s.service_date)}
-                  </td>
-                  <td className="py-3 pr-4">{s.service_type}</td>
-                  <td className="py-3 pr-4">{s.origin_station}</td>
-                  <td className="py-3 pr-4">{s.max_delay} min</td>
-                  <td className="py-3 pr-4">
-                    {Number(s.is_cancelled) === 1 ? (
-                      <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700">
-                        Cancelled
-                      </span>
-                    ) : (
-                      <span className="rounded-full bg-green-50 px-2.5 py-1 text-xs font-semibold text-green-700">
-                        Scheduled
-                      </span>
-                    )}
-                  </td>
-                  <td className="py-3 text-right">
-                    <button
-                      onClick={() => {
-                        setEditing(s);
-                        setShowForm(true);
-                      }}
-                      title="Edit"
-                      className="rounded-lg p-2 text-slate-400 hover:bg-blue-50 hover:text-blue-600"
-                    >
-                      <Pencil size={16} />
-                    </button>
-                    <button
-                      onClick={() => setToDelete(s)}
-                      title="Delete"
-                      className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"
-                    >
-                      <Trash2 size={16} />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-              {loading && data.rows.length === 0 && (
-                <tr>
-                  <td colSpan="7" className="py-12 text-center text-slate-400">
-                    Loading...
-                  </td>
-                </tr>
-              )}
-              {!loading && data.rows.length === 0 && (
-                <tr>
-                  <td colSpan="7" className="py-12 text-center text-slate-400">
-                    No records found.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="mt-4 flex items-center justify-between text-sm text-slate-500">
-          <span>
-            {from}-{to} of {data.total.toLocaleString()}
-          </span>
-          <div className="flex gap-2">
-            <button
-              disabled={page === 0 || loading}
-              onClick={() => setPage((p) => p - 1)}
-              className="rounded-lg border border-slate-200 px-3 py-1.5 font-semibold disabled:opacity-40"
-            >
-              Previous
-            </button>
-            <button
-              disabled={!hasNext || loading}
-              onClick={() => setPage((p) => p + 1)}
-              className="rounded-lg border border-slate-200 px-3 py-1.5 font-semibold disabled:opacity-40"
-            >
-              Next
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {showForm && (
-        <ServiceForm
-          key={editing?.service_id || "new"}
-          initialData={editing}
-          onClose={() => {
-            setShowForm(false);
-            setEditing(null);
-          }}
-          onSave={save}
-          saving={saving}
-        />
+      {loading && !r && (
+        <p className="rounded-2xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-400">
+          Generating reports...
+        </p>
       )}
 
-      {toDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
-            <h2 className="text-lg font-bold text-slate-900">
-              Delete this record?
-            </h2>
-            <p className="mt-2 text-sm text-slate-500">
-              {toDelete.service_type} from {toDelete.origin_station} on{" "}
-              {formatDate(toDelete.service_date)}. This can't be undone.
-            </p>
-            <div className="mt-5 flex justify-end gap-2">
-              <button
-                onClick={() => setToDelete(null)}
-                className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={confirmDelete}
-                className="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700"
-              >
-                Delete
-              </button>
-            </div>
+      {r && (
+        <>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Card
+              label="Total services"
+              value={num(r.summary.services)}
+              hint={`${formatDate(r.summary.firstDate)} – ${formatDate(r.summary.lastDate)}`}
+            />
+            <Card label="Average delay" value={mins(r.summary.avgDelay)} hint={`Longest: ${mins(r.summary.maxDelay)}`} />
+            <Card label="Cancelled" value={num(r.summary.cancelled)} hint={`${pct(r.summary.cancelRate)} of services`} />
+            <Card label="Origin stations" value={num(r.stationCount)} hint={`${num(r.byServiceType.length)} service types`} />
           </div>
-        </div>
+
+          <Section
+            title="Delays and cancellations by service type"
+            description="Every service type, from most to fewest services."
+          >
+            <StatsTable firstHeader="Service type" rows={r.byServiceType} />
+          </Section>
+
+          <Section
+            title="Top origin stations"
+            description={`The busiest stations by number of services departing from them (out of ${num(r.stationCount)}).`}
+            right={
+              <select
+                value={stations}
+                onChange={(e) => setStations(Number(e.target.value))}
+                aria-label="Number of stations"
+                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+              >
+                {STATION_OPTIONS.map((n) => (
+                  <option key={n} value={n}>
+                    Top {n}
+                  </option>
+                ))}
+              </select>
+            }
+          >
+            <StatsTable firstHeader="Station" rows={r.topStations} numbered />
+          </Section>
+
+          <Section
+            title="Monthly summary"
+            description={`Services per month. Months before ${formatDate(dist.cutoff)} are stored on Node 2; the rest on Node 3. Node 1 holds all of them.`}
+          >
+            <StatsTable
+              firstHeader="Month"
+              rows={r.monthly.map((m) => ({ ...m, label: monthLabel(m.key) }))}
+              extraHeader="Stored on"
+              extraCell={(m) => (
+                <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+                  {NODE_LABEL[m.fragment]}
+                </span>
+              )}
+            />
+          </Section>
+
+          <Section
+            title="Data distribution check"
+            description="Checks that the fragments are correct and that Node 1 holds exactly the rows of Node 2 and Node 3 together."
+            right={
+              dist.allOnline
+                ? pill(dist.countConsistent, "Node 1 = Node 2 + Node 3", "Counts do not match")
+                : pill(false, "", "A node is offline")
+            }
+          >
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="text-xs uppercase text-slate-400">
+                <tr>
+                  <th className="py-3 pr-4">Node</th>
+                  <th className="py-3 pr-4">Status</th>
+                  <th className="py-3 pr-4">Holds</th>
+                  <th className="py-3 pr-4 text-right">Rows</th>
+                  <th className="py-3 pr-4 text-right">Misplaced rows</th>
+                  <th className="py-3 text-right">Pending recovery logs</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {dist.nodes.map((n) => (
+                  <tr key={n.node}>
+                    <td className="py-3 pr-4 font-medium text-slate-700">{NODE_LABEL[n.node] || n.node}</td>
+                    <td className="py-3 pr-4">{pill(n.online, "Online", "Offline")}</td>
+                    <td className="py-3 pr-4 font-mono text-xs text-slate-500">{n.rule}</td>
+                    <td className="py-3 pr-4 text-right">{num(n.rowCount)}</td>
+                    <td className="py-3 pr-4 text-right">{num(n.misplacedRows)}</td>
+                    <td className="py-3 text-right">{num(n.pendingLogs)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Section>
+        </>
       )}
     </>
   );
