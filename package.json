@@ -17,10 +17,9 @@
     "test:concurrency:1": "node tests/concurrency/case1_concurrent_reads.js",
     "test:concurrency:2": "node tests/concurrency/case2_read_write.js",
     "test:concurrency:3": "node tests/concurrency/case3_concurrent_writes.js",
-    "test:recovery:1": "node tests/recovery/case1_node_to_central_fail.js",
-    "test:recovery:2": "node tests/recovery/case2_central_recovery.js",
-    "test:recovery:3": "node tests/recovery/case3_central_to_node_fail.js",
-    "test:recovery:4": "node tests/recovery/case4_node_recovery.js"
+    "test:recovery:node1": "node tests/recovery_test.js node1",
+    "test:recovery:node2": "node tests/recovery_test.js node2",
+    "test:recovery:node3": "node tests/recovery_test.js node3"
   },
   "keywords": [
     "distributed-database",

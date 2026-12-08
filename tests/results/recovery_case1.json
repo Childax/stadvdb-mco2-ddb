@@ -1,0 +1,1256 @@
+[
+  {
+    "timestamp": "2026-12-08T07:04:06.160Z",
+    "target": "node1",
+    "baseUrl": "http://10.20.200.159:3001",
+    "serviceIds": [
+      "RT-1796713443171-1",
+      "RT-1796713443171-2",
+      "RT-1796713443171-3",
+      "RT-1796713443171-4",
+      "RT-1796713443171-5"
+    ],
+    "date": "2025-03-15",
+    "concurrent": 5,
+    "inserts": [
+      {
+        "status": 201,
+        "startedAt": 1796713445958,
+        "endedAt": 1796713445983,
+        "body": {
+          "record": {
+            "service_id": "RT-1796713443171-1",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 5,
+            "is_cancelled": 0
+          },
+          "ownerFragment": "node2",
+          "txId": "c29cbd5a-3782-48cc-95b6-dcdfc3286475",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "INSERT",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "INSERT",
+              "error": "ECONNREFUSED",
+              "logged": true,
+              "logId": 2
+            }
+          ]
+        }
+      },
+      {
+        "status": 201,
+        "startedAt": 1796713445959,
+        "endedAt": 1796713445991,
+        "body": {
+          "record": {
+            "service_id": "RT-1796713443171-2",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 5,
+            "is_cancelled": 0
+          },
+          "ownerFragment": "node2",
+          "txId": "b968723b-52e3-4dc1-8c24-0628b856c905",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "INSERT",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "INSERT",
+              "error": "ECONNREFUSED",
+              "logged": true,
+              "logId": 3
+            }
+          ]
+        }
+      },
+      {
+        "status": 201,
+        "startedAt": 1796713445959,
+        "endedAt": 1796713445993,
+        "body": {
+          "record": {
+            "service_id": "RT-1796713443171-3",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 5,
+            "is_cancelled": 0
+          },
+          "ownerFragment": "node2",
+          "txId": "f5c80a24-dbde-4d83-8972-053540018315",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "INSERT",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "INSERT",
+              "error": "ECONNREFUSED",
+              "logged": true,
+              "logId": 4
+            }
+          ]
+        }
+      },
+      {
+        "status": 201,
+        "startedAt": 1796713445959,
+        "endedAt": 1796713445995,
+        "body": {
+          "record": {
+            "service_id": "RT-1796713443171-4",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 5,
+            "is_cancelled": 0
+          },
+          "ownerFragment": "node2",
+          "txId": "2189fab4-b38a-4e04-8399-fcc1e226f14c",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "INSERT",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "INSERT",
+              "error": "ECONNREFUSED",
+              "logged": true,
+              "logId": 6
+            }
+          ]
+        }
+      },
+      {
+        "status": 201,
+        "startedAt": 1796713445963,
+        "endedAt": 1796713445994,
+        "body": {
+          "record": {
+            "service_id": "RT-1796713443171-5",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 5,
+            "is_cancelled": 0
+          },
+          "ownerFragment": "node2",
+          "txId": "d8dfc73a-a4bb-47ed-aa1e-b402a4f0cdc4",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "INSERT",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "INSERT",
+              "error": "ECONNREFUSED",
+              "logged": true,
+              "logId": 5
+            }
+          ]
+        }
+      }
+    ],
+    "updates": [
+      {
+        "status": 200,
+        "startedAt": 1796713445999,
+        "endedAt": 1796713446060,
+        "body": {
+          "record": {
+            "service_id": "RT-1796713443171-1",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 99,
+            "is_cancelled": 1
+          },
+          "ownerFragment": "node2",
+          "txId": "6e873829-2b58-4521-b32c-7d10afb05f18",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "UPDATE",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "UPDATE",
+              "logged": true,
+              "logId": 8
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "startedAt": 1796713445999,
+        "endedAt": 1796713446061,
+        "body": {
+          "record": {
+            "service_id": "RT-1796713443171-2",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 99,
+            "is_cancelled": 1
+          },
+          "ownerFragment": "node2",
+          "txId": "c9892762-2d94-4330-b6d2-90686ed251ec",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "UPDATE",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "UPDATE",
+              "logged": true,
+              "logId": 10
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "startedAt": 1796713446000,
+        "endedAt": 1796713446060,
+        "body": {
+          "record": {
+            "service_id": "RT-1796713443171-3",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 99,
+            "is_cancelled": 1
+          },
+          "ownerFragment": "node2",
+          "txId": "291f8ecc-6b9e-4dcf-a40f-11dbcdf6b212",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "UPDATE",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "UPDATE",
+              "logged": true,
+              "logId": 9
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "startedAt": 1796713446000,
+        "endedAt": 1796713446056,
+        "body": {
+          "record": {
+            "service_id": "RT-1796713443171-4",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 99,
+            "is_cancelled": 1
+          },
+          "ownerFragment": "node2",
+          "txId": "2b518671-17a1-4ad6-a92e-111093afa0b1",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "UPDATE",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "UPDATE",
+              "logged": true,
+              "logId": 7
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "startedAt": 1796713446000,
+        "endedAt": 1796713446066,
+        "body": {
+          "record": {
+            "service_id": "RT-1796713443171-5",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 99,
+            "is_cancelled": 1
+          },
+          "ownerFragment": "node2",
+          "txId": "8753c3ef-55a7-4dd0-b20b-66b69db71785",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "UPDATE",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "UPDATE",
+              "logged": true,
+              "logId": 11
+            }
+          ]
+        }
+      }
+    ],
+    "pending": [
+      {
+        "log_id": 2,
+        "tx_id": "c29cbd5a-3782-48cc-95b6-dcdfc3286475",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "INSERT",
+        "service_id": "RT-1796713443171-1",
+        "payload": {
+          "max_delay": 5,
+          "service_id": "RT-1796713443171-1",
+          "is_cancelled": 0,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 07:04:05",
+        "applied_at": null
+      },
+      {
+        "log_id": 3,
+        "tx_id": "b968723b-52e3-4dc1-8c24-0628b856c905",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "INSERT",
+        "service_id": "RT-1796713443171-2",
+        "payload": {
+          "max_delay": 5,
+          "service_id": "RT-1796713443171-2",
+          "is_cancelled": 0,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 07:04:05",
+        "applied_at": null
+      },
+      {
+        "log_id": 4,
+        "tx_id": "f5c80a24-dbde-4d83-8972-053540018315",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "INSERT",
+        "service_id": "RT-1796713443171-3",
+        "payload": {
+          "max_delay": 5,
+          "service_id": "RT-1796713443171-3",
+          "is_cancelled": 0,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 07:04:05",
+        "applied_at": null
+      },
+      {
+        "log_id": 5,
+        "tx_id": "d8dfc73a-a4bb-47ed-aa1e-b402a4f0cdc4",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "INSERT",
+        "service_id": "RT-1796713443171-5",
+        "payload": {
+          "max_delay": 5,
+          "service_id": "RT-1796713443171-5",
+          "is_cancelled": 0,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 07:04:05",
+        "applied_at": null
+      },
+      {
+        "log_id": 6,
+        "tx_id": "2189fab4-b38a-4e04-8399-fcc1e226f14c",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "INSERT",
+        "service_id": "RT-1796713443171-4",
+        "payload": {
+          "max_delay": 5,
+          "service_id": "RT-1796713443171-4",
+          "is_cancelled": 0,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 07:04:05",
+        "applied_at": null
+      },
+      {
+        "log_id": 7,
+        "tx_id": "2b518671-17a1-4ad6-a92e-111093afa0b1",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "UPDATE",
+        "service_id": "RT-1796713443171-4",
+        "payload": {
+          "max_delay": 99,
+          "service_id": "RT-1796713443171-4",
+          "is_cancelled": 1,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 07:04:06",
+        "applied_at": null
+      },
+      {
+        "log_id": 8,
+        "tx_id": "6e873829-2b58-4521-b32c-7d10afb05f18",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "UPDATE",
+        "service_id": "RT-1796713443171-1",
+        "payload": {
+          "max_delay": 99,
+          "service_id": "RT-1796713443171-1",
+          "is_cancelled": 1,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 07:04:06",
+        "applied_at": null
+      },
+      {
+        "log_id": 9,
+        "tx_id": "291f8ecc-6b9e-4dcf-a40f-11dbcdf6b212",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "UPDATE",
+        "service_id": "RT-1796713443171-3",
+        "payload": {
+          "max_delay": 99,
+          "service_id": "RT-1796713443171-3",
+          "is_cancelled": 1,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 07:04:06",
+        "applied_at": null
+      },
+      {
+        "log_id": 10,
+        "tx_id": "c9892762-2d94-4330-b6d2-90686ed251ec",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "UPDATE",
+        "service_id": "RT-1796713443171-2",
+        "payload": {
+          "max_delay": 99,
+          "service_id": "RT-1796713443171-2",
+          "is_cancelled": 1,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 07:04:06",
+        "applied_at": null
+      },
+      {
+        "log_id": 11,
+        "tx_id": "8753c3ef-55a7-4dd0-b20b-66b69db71785",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "UPDATE",
+        "service_id": "RT-1796713443171-5",
+        "payload": {
+          "max_delay": 99,
+          "service_id": "RT-1796713443171-5",
+          "is_cancelled": 1,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 07:04:06",
+        "applied_at": null
+      }
+    ],
+    "rowsOnLiveNode": [
+      {
+        "service_id": "RT-1796713443171-1",
+        "service_date": "2025-03-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796713443171-2",
+        "service_date": "2025-03-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796713443171-3",
+        "service_date": "2025-03-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796713443171-4",
+        "service_date": "2025-03-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796713443171-5",
+        "service_date": "2025-03-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-08T15:33:09.432Z",
+    "target": "node1",
+    "baseUrl": "http://10.20.200.159:3001",
+    "serviceIds": [
+      "RT-1796743984242-1",
+      "RT-1796743984242-2",
+      "RT-1796743984242-3",
+      "RT-1796743984242-4",
+      "RT-1796743984242-5"
+    ],
+    "date": "2025-03-15",
+    "concurrent": 5,
+    "inserts": [
+      {
+        "status": 201,
+        "startedAt": 1796743989004,
+        "endedAt": 1796743989026,
+        "body": {
+          "record": {
+            "service_id": "RT-1796743984242-1",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 5,
+            "is_cancelled": 0
+          },
+          "ownerFragment": "node2",
+          "txId": "f4f314e4-4f05-44de-aa0b-813cdc30dad8",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "INSERT",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "INSERT",
+              "error": "ECONNREFUSED",
+              "logged": true,
+              "logId": 12
+            }
+          ]
+        }
+      },
+      {
+        "status": 201,
+        "startedAt": 1796743989005,
+        "endedAt": 1796743989059,
+        "body": {
+          "record": {
+            "service_id": "RT-1796743984242-2",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 5,
+            "is_cancelled": 0
+          },
+          "ownerFragment": "node2",
+          "txId": "51a6b5b3-4368-4464-b25e-9497dda7a863",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "INSERT",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "INSERT",
+              "error": "ECONNREFUSED",
+              "logged": true,
+              "logId": 14
+            }
+          ]
+        }
+      },
+      {
+        "status": 201,
+        "startedAt": 1796743989007,
+        "endedAt": 1796743989057,
+        "body": {
+          "record": {
+            "service_id": "RT-1796743984242-3",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 5,
+            "is_cancelled": 0
+          },
+          "ownerFragment": "node2",
+          "txId": "016072b6-ab97-4c41-a896-984c51b2dc66",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "INSERT",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "INSERT",
+              "error": "ECONNREFUSED",
+              "logged": true,
+              "logId": 13
+            }
+          ]
+        }
+      },
+      {
+        "status": 201,
+        "startedAt": 1796743989007,
+        "endedAt": 1796743989060,
+        "body": {
+          "record": {
+            "service_id": "RT-1796743984242-4",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 5,
+            "is_cancelled": 0
+          },
+          "ownerFragment": "node2",
+          "txId": "6b2dae8a-4bea-4e07-b6c5-ce81f188dd91",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "INSERT",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "INSERT",
+              "error": "ECONNREFUSED",
+              "logged": true,
+              "logId": 16
+            }
+          ]
+        }
+      },
+      {
+        "status": 201,
+        "startedAt": 1796743989009,
+        "endedAt": 1796743989060,
+        "body": {
+          "record": {
+            "service_id": "RT-1796743984242-5",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 5,
+            "is_cancelled": 0
+          },
+          "ownerFragment": "node2",
+          "txId": "9a1aba87-41ca-40e7-a774-5ae721c3a98b",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "INSERT",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "INSERT",
+              "error": "ECONNREFUSED",
+              "logged": true,
+              "logId": 15
+            }
+          ]
+        }
+      }
+    ],
+    "updates": [
+      {
+        "status": 200,
+        "startedAt": 1796743989061,
+        "endedAt": 1796743989108,
+        "body": {
+          "record": {
+            "service_id": "RT-1796743984242-1",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 99,
+            "is_cancelled": 1
+          },
+          "ownerFragment": "node2",
+          "txId": "8c038d97-1450-491a-b351-dcf8edd26405",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "UPDATE",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "UPDATE",
+              "logged": true,
+              "logId": 18
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "startedAt": 1796743989061,
+        "endedAt": 1796743989106,
+        "body": {
+          "record": {
+            "service_id": "RT-1796743984242-2",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 99,
+            "is_cancelled": 1
+          },
+          "ownerFragment": "node2",
+          "txId": "6f4dcf38-a6de-4985-8d5f-bd31c431b62b",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "UPDATE",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "UPDATE",
+              "logged": true,
+              "logId": 17
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "startedAt": 1796743989061,
+        "endedAt": 1796743989135,
+        "body": {
+          "record": {
+            "service_id": "RT-1796743984242-3",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 99,
+            "is_cancelled": 1
+          },
+          "ownerFragment": "node2",
+          "txId": "aa0f07dd-99cb-4560-9c7c-4553a0ad456e",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "UPDATE",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "UPDATE",
+              "logged": true,
+              "logId": 19
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "startedAt": 1796743989064,
+        "endedAt": 1796743989137,
+        "body": {
+          "record": {
+            "service_id": "RT-1796743984242-4",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 99,
+            "is_cancelled": 1
+          },
+          "ownerFragment": "node2",
+          "txId": "9487305d-8a5d-4cfd-abc6-0bf4123fe0e1",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "UPDATE",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "UPDATE",
+              "logged": true,
+              "logId": 21
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "startedAt": 1796743989064,
+        "endedAt": 1796743989138,
+        "body": {
+          "record": {
+            "service_id": "RT-1796743984242-5",
+            "service_date": "2025-03-15",
+            "service_type": "RecoveryTest",
+            "origin_station": "RT Station",
+            "max_delay": 99,
+            "is_cancelled": 1
+          },
+          "ownerFragment": "node2",
+          "txId": "44e0b523-1e16-422f-8527-2a0619d89317",
+          "originNode": "node2",
+          "targetNodes": {
+            "central": "node1",
+            "fragment": "node2"
+          },
+          "applied": [
+            {
+              "node": "node2",
+              "operation": "UPDATE",
+              "affectedRows": 1
+            }
+          ],
+          "queuedForRecovery": [
+            {
+              "node": "node1",
+              "operation": "UPDATE",
+              "logged": true,
+              "logId": 20
+            }
+          ]
+        }
+      }
+    ],
+    "pending": [
+      {
+        "log_id": 12,
+        "tx_id": "f4f314e4-4f05-44de-aa0b-813cdc30dad8",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "INSERT",
+        "service_id": "RT-1796743984242-1",
+        "payload": {
+          "max_delay": 5,
+          "service_id": "RT-1796743984242-1",
+          "is_cancelled": 0,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 15:33:09",
+        "applied_at": null
+      },
+      {
+        "log_id": 13,
+        "tx_id": "016072b6-ab97-4c41-a896-984c51b2dc66",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "INSERT",
+        "service_id": "RT-1796743984242-3",
+        "payload": {
+          "max_delay": 5,
+          "service_id": "RT-1796743984242-3",
+          "is_cancelled": 0,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 15:33:09",
+        "applied_at": null
+      },
+      {
+        "log_id": 14,
+        "tx_id": "51a6b5b3-4368-4464-b25e-9497dda7a863",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "INSERT",
+        "service_id": "RT-1796743984242-2",
+        "payload": {
+          "max_delay": 5,
+          "service_id": "RT-1796743984242-2",
+          "is_cancelled": 0,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 15:33:09",
+        "applied_at": null
+      },
+      {
+        "log_id": 15,
+        "tx_id": "9a1aba87-41ca-40e7-a774-5ae721c3a98b",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "INSERT",
+        "service_id": "RT-1796743984242-5",
+        "payload": {
+          "max_delay": 5,
+          "service_id": "RT-1796743984242-5",
+          "is_cancelled": 0,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 15:33:09",
+        "applied_at": null
+      },
+      {
+        "log_id": 16,
+        "tx_id": "6b2dae8a-4bea-4e07-b6c5-ce81f188dd91",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "INSERT",
+        "service_id": "RT-1796743984242-4",
+        "payload": {
+          "max_delay": 5,
+          "service_id": "RT-1796743984242-4",
+          "is_cancelled": 0,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 15:33:09",
+        "applied_at": null
+      },
+      {
+        "log_id": 17,
+        "tx_id": "6f4dcf38-a6de-4985-8d5f-bd31c431b62b",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "UPDATE",
+        "service_id": "RT-1796743984242-2",
+        "payload": {
+          "max_delay": 99,
+          "service_id": "RT-1796743984242-2",
+          "is_cancelled": 1,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 15:33:09",
+        "applied_at": null
+      },
+      {
+        "log_id": 18,
+        "tx_id": "8c038d97-1450-491a-b351-dcf8edd26405",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "UPDATE",
+        "service_id": "RT-1796743984242-1",
+        "payload": {
+          "max_delay": 99,
+          "service_id": "RT-1796743984242-1",
+          "is_cancelled": 1,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 15:33:09",
+        "applied_at": null
+      },
+      {
+        "log_id": 19,
+        "tx_id": "aa0f07dd-99cb-4560-9c7c-4553a0ad456e",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "UPDATE",
+        "service_id": "RT-1796743984242-3",
+        "payload": {
+          "max_delay": 99,
+          "service_id": "RT-1796743984242-3",
+          "is_cancelled": 1,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 15:33:09",
+        "applied_at": null
+      },
+      {
+        "log_id": 20,
+        "tx_id": "44e0b523-1e16-422f-8527-2a0619d89317",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "UPDATE",
+        "service_id": "RT-1796743984242-5",
+        "payload": {
+          "max_delay": 99,
+          "service_id": "RT-1796743984242-5",
+          "is_cancelled": 1,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 15:33:09",
+        "applied_at": null
+      },
+      {
+        "log_id": 21,
+        "tx_id": "9487305d-8a5d-4cfd-abc6-0bf4123fe0e1",
+        "source_node": "node2",
+        "target_node": "node1",
+        "operation": "UPDATE",
+        "service_id": "RT-1796743984242-4",
+        "payload": {
+          "max_delay": 99,
+          "service_id": "RT-1796743984242-4",
+          "is_cancelled": 1,
+          "service_date": "2025-03-15",
+          "service_type": "RecoveryTest",
+          "origin_station": "RT Station"
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-08 15:33:09",
+        "applied_at": null
+      }
+    ],
+    "rowsOnLiveNode": [
+      {
+        "service_id": "RT-1796743984242-1",
+        "service_date": "2025-03-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796743984242-2",
+        "service_date": "2025-03-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796743984242-3",
+        "service_date": "2025-03-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796743984242-4",
+        "service_date": "2025-03-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      },
+      {
+        "service_id": "RT-1796743984242-5",
+        "service_date": "2025-03-15",
+        "service_type": "RecoveryTest",
+        "origin_station": "RT Station",
+        "max_delay": 99,
+        "is_cancelled": 1
+      }
+    ]
+  }
+]
