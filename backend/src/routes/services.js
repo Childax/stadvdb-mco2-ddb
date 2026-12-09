@@ -11,7 +11,6 @@ const {
   writeAndReplicate, 
   updateWithLock 
 } = require('../services/replication');
-
 const { generateReport } = require('../services/reports');
 
 const router = express.Router();
@@ -105,6 +104,8 @@ router.get('/reports', async (req, res) => {
       (completeness && completeness.complete === false);
 
     const body = {
+      generatedAt: report.generatedAt,
+      weightedAverageDelayTopStations: report.weightedAverageDelayTopStations,
       overview,
       trainTypeBreakdown,
       topOriginStations: (topOriginStations || []).slice(0, 10),
